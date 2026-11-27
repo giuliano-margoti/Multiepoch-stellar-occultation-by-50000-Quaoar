@@ -20,8 +20,10 @@ jobs:
           root_file: sample631_rev-02.tex
 
       - name: Publicar PDF na Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Versão mais recente (PDF)
-          files: main.pdf
+              uses: softprops/action-gh-release@v2
+              with:
+                tag_name: latest
+                name: Versão mais recente (PDF)
+                files: |
+                  *.pdf
+                  **/*.pdf
