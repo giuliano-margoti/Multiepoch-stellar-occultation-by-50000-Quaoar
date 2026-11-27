@@ -1,0 +1,1501 @@
+%% Beginning of file 'sample631.tex'
+%%
+%% Modified 2021 March
+%%
+%% This is a sample manuscript marked up using the
+%% AASTeX v6.31 LaTeX 2e macros.
+%%
+%% AASTeX is now based on Alexey Vikhlinin's emulateapj.cls 
+%% (Copyright 2000-2015).  See the classfile for details.
+
+%% AASTeX requires revtex4-1.cls and other external packages such as
+%% latexsym, graphicx, amssymb, longtable, and epsf.  Note that as of 
+%% Oct 2020, APS now uses revtex4.2e for its journals but remember that 
+%% AASTeX v6+ still uses v4.1. All of these external packages should 
+%% already be present in the modern TeX distributions but not always.
+%% For example, revtex4.1 seems to be missing in the linux version of
+%% TexLive 2020. One should be able to get all packages from www.ctan.org.
+%% In particular, revtex v4.1 can be found at 
+%% https://www.ctan.org/pkg/revtex4-1.
+
+%% The first piece of markup in an AASTeX v6.x document is the \documentclass
+%% command. LaTeX will ignore any data that comes before this command. The 
+%% documentclass can take an optional argument to modify the output style.
+%% The command below calls the preprint style which will produce a tightly 
+%% typeset, one-column, single-spaced document.  It is the default and thus
+%% does not need to be explicitly stated.
+%%
+%% using aastex version 6.3
+
+
+
+\documentclass[twocolumn]{aastex631}
+\usepackage{makecell}
+\usepackage{multirow} 
+\usepackage{longtable}
+\usepackage[utf8]{inputenc}
+\usepackage{newunicodechar}
+\usepackage{newunicodechar}
+\usepackage{lineno}
+\usepackage{soul}
+
+\setstcolor{red} % Define a cor do risco para vermelho
+\newunicodechar{ʼ}{'}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\usepackage{draftwatermark}
+%\SetWatermarkAngle{45}
+%\SetWatermarkScale{8} 
+%\SetWatermarkColor{red!15} 
+%\SetWatermarkText{DRAFT}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newunicodechar{́}{\'}
+%% The default is a single spaced, 10 point font, single spaced article.
+%% There are 5 other style options available via an optional argument. They
+%% can be invoked like this:
+%%
+%% \documentclass[arguments]{aastex631}
+%% 
+%% where the layout options are:
+%%
+%%  twocolumn   : two text columns, 10 point font, single spaced article.
+%%                This is the most compact and represent the final published
+%%                derived PDF copy of the accepted manuscript from the publisher
+%%  manuscript  : one text column, 12 point font, double spaced article.
+%%  preprint    : one text column, 12 point font, single spaced article.  
+%%  preprint2   : two text columns, 12 point font, single spaced article.
+%%  modern      : a stylish, single text column, 12 point font, article with
+%% 		  wider left and right margins. This uses the Daniel
+%% 		  Foreman-Mackey and David Hogg design.
+%%  RNAAS       : Supresses an abstract. Originally for RNAAS manuscripts 
+%%                but now that abstracts are required this is obsolete for
+%%                AAS Journals. Authors might need it for other reasons. DO NOT
+%%                use \begin{abstract} and \end{abstract} with this style.
+%%
+%% Note that you can submit to the AAS Journals in any of these 6 styles.
+%%
+%% There are other optional arguments one can invoke to allow other stylistic
+%% actions. The available options are:
+%%
+%%   astrosymb    : Loads Astrosymb font and define \astrocommands. 
+%%   tighten      : Makes baselineskip slightly smaller, only works with 
+%%                  the twocolumn substyle.
+%%   times        : uses times font instead of the default
+%%   linenumbers  : turn on lineno package.
+%%   trackchanges : required to see the revision mark up and print its output
+%%   longauthor   : Do not use the more compressed footnote style (default) for 
+%%                  the author/collaboration/affiliations. Instead print all
+%%                  affiliation information after each name. Creates a much 
+%%                  longer author list but may be desirable for short 
+%%                  author papers.
+%% twocolappendix : make 2 column appendix.
+%%   anonymous    : Do not show the authors, affiliations and acknowledgments 
+%%                  for dual anonymous review.
+%%
+%% these can be used in any combination, e.g.
+%%
+%% \documentclass[twocolumn,linenumbers,trackchanges]{aastex631}
+%%
+%% AASTeX v6.* now includes \hyperref support. While we have built in specific
+%% defaults into the classfile you can manually override them with the
+%% \hypersetup command. For example,
+%%
+%% \hypersetup{linkcolor=red,citecolor=green,filecolor=cyan,urlcolor=magenta}
+%%
+%% will change the color of the internal links to red, the links to the
+%% bibliography to green, the file links to cyan, and the external links to
+%% magenta. Additional information on \hyperref options can be found here:
+%% https://www.tug.org/applications/hyperref/manual.html#x1-40003
+%%
+%% Note that in v6.3 "bookmarks" has been changed to "true" in hyperref
+%% to improve the accessibility of the compiled pdf file.
+%%
+%% If you want to create your own macros, you can do so
+%% using \newcommand. Your macros should appear before
+%% the \begin{document} command.
+%%
+\newcommand{\vdag}{(v)^\dagger}
+\newcommand\aastex{AAS\TeX}
+\newcommand\latex{La\TeX}
+
+%% Reintroduced the \received and \accepted commands from AASTeX v5.2
+%\received{March 1, 2021}
+%\revised{April 1, 2021}
+%\accepted{\today}
+
+%% Command to document which AAS Journal the manuscript was submitted to.
+%% Adds "Submitted to " the argument.
+%\submitjournal{PSJ}
+
+%% For manuscript that include authors in collaborations, AASTeX v6.31
+%% builds on the \collaboration command to allow greater freedom to 
+%% keep the traditional author+affiliation information but only show
+%% subsets. The \collaboration command now must appear AFTER the group
+%% of authors in the collaboration and it takes TWO arguments. The last
+%% is still the collaboration identifier. The text given in this
+%% argument is what will be shown in the manuscript. The first argument
+%% is the number of author above the \collaboration command to show with
+%% the collaboration text. If there are authors that are not part of any
+%% collaboration the \nocollaboration command is used. This command takes
+%% one argument which is also the number of authors above to show. A
+%% dashed line is shown to indicate no collaboration. This example manuscript
+%% shows how these commands work to display specific set of authors 
+%% on the front page.
+%%
+%% For manuscript without any need to use \collaboration the 
+%% AuthorCollaborationLimit command from v6.2 can still be used to 
+%% show a subset of authors.
+%
+% AuthorCollaborationLimit=2
+%
+%% will only show Schwarz & Muench on the front page of the manuscript
+%% (assuming the \collaboration and \nocollaboration commands are
+%% commented out).
+%%
+%% Note that all of the author will be shown in the published article.
+%% This feature is meant to be used prior to acceptance to make the
+%% front end of a long author article more manageable. Please do not use
+%% this functionality for manuscripts with less than 20 authors. Conversely,
+%% please do use this when the number of authors exceeds 40.
+%%
+%% Use \allauthors at the manuscript end to show the full author list.
+%% This command should only be used with AuthorCollaborationLimit is used.
+
+%% The following command can be used to set the latex table counters.  It
+%% is needed in this document because it uses a mix of latex tabular and
+%% AASTeX deluxetables.  In general it should not be needed.
+%\setcounter{table}{1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% The following section outlines numerous optional output that
+%% can be displayed in the front matter or as running meta-data.
+%%
+%% If you wish, you may supply running head information, although
+%% this information may be modified by the editorial offices.
+\shorttitle{Multiepoch stellar occultation by (50000) Quaoar}
+\shortauthors{Margoti et al.}
+%%
+%% You can add a light gray and diagonal water-mark to the first page 
+%% with this command:
+%% \watermark{text}
+%% where "text", e.g. DRAFT, is the text to appear.  If the text is 
+%% long you can control the water-mark size with:
+%% \setwatermarkfontsize{dimension}
+%% where dimension is any recognized LaTeX dimension, e.g. pt, in, etc.
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\graphicspath{{./}{figures/}}
+%% This is the end of the preamble.  Indicate the beginning of the
+%% manuscript itself with \begin{document}.
+
+\begin{document}
+\linenumbers
+\title{Size, shape, density, and atmospheric limit of (50000) Quaoar revealed from 14 years of stellar occultation}
+
+%Multiepoch stellar occultation by (50000) Quaoar}
+
+%% LaTeX will automatically break titles if they run longer than
+%% one line. However, you may use \\ to force a line break if
+%% you desire. In v6.31 you can include a footnote in the title.
+
+%% A significant change from earlier AASTEX versions is in the structure for 
+%% calling author and affiliations. The change was necessary to implement 
+%% auto-indexing of affiliations which prior was a manual process that could 
+%% easily be tedious in large author manuscripts.
+%%
+%% The author command is the same as before except it now takes an optional
+%% argument which is the 16 digit ORCID. The syntax is:
+%% author[xxxx-xxxx-xxxx-xxxx]{Author Name}
+%%
+%% This will hyperlink the author name to the author's ORCID page. Note that
+%% during compilation, LaTeX will do some limited checking of the format of
+%% the ID to make sure it is valid. If the "orcid-ID.png" image file is 
+%% present or in the LaTeX pathway, the OrcID icon will appear next to
+%% the authors name.
+%%
+%% Use \affiliation for affiliation information. The old \affil is now aliased
+%% to \affiliation. AASTeX v6.31 will automatically index these in the header.
+%% When a duplicate is found its index will be the same as its previous entry.
+%%
+%% Note that \altaffilmark and \altaffiltext have been removed and thus 
+%% can not be used to document secondary affiliations. If they are used latex
+%% will issue a specific error message and quit. Please use multiple 
+%% \affiliation calls for to document more than one affiliation.
+%%
+%% The new \altaffiliation can be used to indicate some secondary information
+%% such as fellowships. This command produces a non-numeric footnote that is
+%% set away from the numeric \affiliation footnotes.  NOTE that if an
+%% \altaffiliation command is used it must come BEFORE the \affiliation call,
+%% right after the author command, in order to place the footnotes in
+%% the proper location.
+%%
+%% Use \email to set provide email addresses. Each \email will appear on its
+%% own line so you can put multiple email address in one \email call. A new
+%% \correspondingauthor command is available in V6.31 to identify the
+%% corresponding author of the manuscript. It is the author's responsibility
+%% to make sure this name is also in the author list.
+%%
+%% While authors can be grouped inside the same author and \affiliation
+%% commands it is better to have a single author for each. This allows for
+%% one to exploit all the new benefits and should make book-keeping easier.
+%%
+%% If done correctly the peer review system will be able to
+%% automatically put the author and affiliation information from the manuscript
+%% and save the corresponding author the trouble of entering it by hand.
+
+%%%%%%%%%%% lista de afiliações %%%%%%%%%%%%%%%%
+
+
+%\correspondingauthor{August Muench}
+%\email{greg.schwarz@aas.org, gus.muench@aas.org}
+\author[0000-0002-2103-4408]{Giuliano Margoti} % giulianomargoti@gmail.com
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+\affiliation{Federal University of Technology - Paraná (PPGFA/UTFPR-Curitiba), Av. Sete de Setembro, 3165, CEP 80230-901 - Curitiba - PR - Brazil}
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+\author[0000-0003-2311-2438]{Felipe Braga-Ribas} % fribas@utfpr.edu.br
+\affiliation{Federal University of Technology - Paraná (PPGFA/UTFPR-Curitiba), Av. Sete de Setembro, 3165, CEP 80230-901 - Curitiba - PR - Brazil}
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+\affiliation{LIRA, CNRS UMR8254, Observatoire de Paris, Universit\'e PSL, Sorbonne Universit\'e, Universit\'e Paris Cit\'e, CY Cergy Paris Universit\'e, 92190 Meudon, France}
+
+\author[0000-0002-8690-2413]{José Luis Ortiz} % ortiz@iaa.es
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+\author[0000-0003-1995-0842]{Bruno Sicardy} % bruno.sicardy@obspm.fr
+\affiliation{Laboratoire Temps Espace (LTE), Observatoire de Paris, Universit\'e PSL, CNRS UMR 8255, Sorbonne Universit\'e, LNE, 61 Av. de l'Observatoire, F75014 Paris, France}
+
+\author[0000-0002-2193-8204]{Josselin Desmars}
+\affiliation{Laboratoire Temps Espace (LTE), Observatoire de Paris, Universit\'e PSL, CNRS UMR 8255, Sorbonne Universit\'e, LNE, 61 Av. de l'Observatoire, F75014 Paris, France}
+\affiliation{Institut Polytechnique des Sciences Avancées IPSA, Ivry-sur-Seine 94200, France}
+
+\author[0000-0003-0088-1808]{Morgado, B. E.} 
+\affiliation{Universidade Federal do Rio de Janeiro - Observatório do Valongo, Ladeira do Pedro Antonio 43, Rio de Janeiro, RJ 20.080-090, Brasil} 
+
+
+
+\author[0009-0001-5754-4688]{Eros de Oliveira Gradovski} % erosgradovski@gmail.com
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+\affiliation{Federal University of Technology - Paraná (PPGFA/UTFPR-Curitiba), Av. Sete de Setembro, 3165, CEP 80230-901 - Curitiba - PR - Brazil}
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+
+\author[0000-0003-1000-8113]{Chrystian Luciano Pereira}
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+\author[0000-0002-1123-983X]{Pablo Santos-Sanz} % psantos@iaa.es
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+\author[0000-0002-3362-2127]{Altair Ramos Gomes-Júnior} % altairgomesjr@gmail.com
+\affiliation{Universidade Federal de Uberlândia (UFU), Uberlândia, MG, Brasil}
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+\author[0000-0002-1642-4065]{Julio Ignacio Bueno de Camargo} % camargo@on.br
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+\author[0000-0002-8211-0777]{Marcelo Assafin} % massaf@ov.ufrj.br
+\affiliation{Universidade Federal do Rio de Janeiro - Observatório do Valongo, Ladeira do Pedro Antonio 43, Rio de Janeiro, RJ 20.080-090, Brasil} 
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+
+\author[0000-0003-1690-5704]{Vieira-Martins Roberto} % rvm@on.br
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+
+
+\author[0000-0001-8641-0796]{Yucel Kilic} % ykilic@iaa.es
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+\affiliation{LIRA, CNRS UMR8254, Observatoire de Paris, Universit\'e PSL, Sorbonne Universit\'e, Universit\'e Paris Cit\'e, CY Cergy Paris Universit\'e, 92190 Meudon, France}
+
+\author[0000-0003-4058-0815]{Damya Souami}
+\affiliation{LIRA, CNRS UMR8254, Observatoire de Paris, Universit\'e PSL, Sorbonne Universit\'e, Universit\'e Paris Cit\'e, CY Cergy Paris Universit\'e, 92190 Meudon, France}
+\affiliation{Department of Mathematics, naXys, University of Namur, Rue de Bruxelles 61, Namur 5000, Belgium}
+
+
+\author[0000-0001-5963-5850]{René Duffard} % duffard@iaa.es
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+
+\author[0000-0002-4106-476X]{Gustavo Benedetti-Rossi} % gugabrossi@gmail.com
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+
+
+\author[0000-0001-7126-4562]{Tiago Pinheiro} % franciscopinheiro@on.br
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+
+\author[0000-0001-5021-8217]{Maísa Poiani} % maisampoiani@hotmail.com
+\affiliation{Universidade Federal de Uberlândia (UFU), Uberlândia, MG, Brasil} 
+
+
+\author[0000-0002-2632-1203]{Eduardo Rondón} 
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+
+\author[0000-0001-5589-9015]{Marcelo Emilio} % memilio@uepg.br
+\affiliation{Universidade Estadual de Ponta Grossa, Av. General Carlos Cavalcanti - Uvaranas, Ponta Grossa - PR, 84030-000, Brazil} 
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+
+\author[0000-0003-2026-1630]{Dave Herald} % d.herald@bigpond.com
+\affiliation{Trans Tasman Occultation Alliance (TTOA), P.O. Box 3181, Wellington, New Zealand}
+
+\author[0000-0002-4939-013X]{Rafael Sfair} % rafael.sfair@unesp.br
+\affiliation{UNESP - São Paulo State University, Grupo de Dinâmica Orbital e Planetologia, Av. Ariberto Pereira da Cunha, 333, Guaratinguetá, 12516-410, SP, Brazil}
+\affiliation{LIRA, CNRS UMR8254, Observatoire de Paris, Universit\'e PSL, Sorbonne Universit\'e, Universit\'e Paris Cit\'e, CY Cergy Paris Universit\'e, 92190 Meudon, France}
+\affiliation{Institute for Astronomy and Astrophysics, University of Tübingen, Auf der Morgenstelle 10, 72076 Tübingen}
+
+\author{Nicolas Morales}
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+\author{Francois Colas}
+\affiliation{LESIA, Observatoire de Paris, Université PSL, CNRS, Sorbonne Université, 5 place Jules Janssen, 92190 Meudon, France}
+
+\author[0000-0002-4289-4466]{Frédéric Vachier} % frederic.vachier@obspm.fr
+\affiliation{Laboratoire Temps Espace (LTE), Observatoire de Paris, Universit\'e PSL, CNRS UMR 8255, Sorbonne Universit\'e, LNE, 61 Av. de l'Observatoire, F75014 Paris, France}
+
+\author{Mónica Vara Lubiano }
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+\author{Rodrigo Boufleur} % rodrigo.boufleur@linea.org.br 
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+%%%%%%%%%%%%%%%%%%%%%% Observers %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%% A %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0001-8898-2587]{Mert Acar} % mrtacarmerdo@gmail.com
+\affiliation{İSTEK Belde Schools Observatory, Rasimağa Sk. No:7 D:4, 34664 Üsküdar/İstanbul Turkey}
+
+\author[0000-0001-8074-4760]{Francisco J. Aceituno} % fja@iaa.es
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+\affiliation{LIRA, CNRS UMR8254, Observatoire de Paris, Universit\'e PSL, Sorbonne Universit\'e, Universit\'e Paris Cit\'e, CY Cergy Paris Universit\'e, 92190 Meudon, France}
+
+
+\author[0000-0002-8134-2592]{Miguel R. Alarcon} % mra@mralarcon.com
+\affiliation{Instituto de Astrofísica de Canarias (IAC), C/ Vía Láctea, s/n, E-38205, La Laguna, Spain}
+\affiliation{Departamento de Astrofísica, Universidad de La Laguna (ULL), E-38206 La Laguna, Canarias, Spain}
+
+\author[0000-0002-6990-8899]{Sinan Alis} % salis@istanbul.edu.tr
+\affiliation{Department of Astronomy and Space Sciences, Faculty of Science, Istanbul University, 34116 Istanbul, Türkiye} 
+\affiliation{Istanbul University Observatory Research and Application Center, Istanbul University, 34116 Istanbul, Türkiye}
+
+\author[0000-0001-6620-328X]{Sergio Alonso} % zerjioi@ugr.es
+\affiliation{Dept. Of Software Engineering, University of Granada, Escuela Técnica Superior de Ingenierías Informática y de Telecomunicación, Calle Periodista Daniel Saucedo Aranda s/n, E-18071 (Granada-Spain)}  
+\affiliation{Sociedad Astronómica Granadina (SAG)}
+
+\author[0000-0001-9707-3107]{Javier Alonso-Santiago} % javier.alonso@inaf.it
+\affiliation{INAF - Osservatorio Astrofisico di Catania, via S. Sofia 78, 95123 Catania, Italy} 
+
+\author{Flavia Amadio} % flavia.amadio@nbi.ku.dk
+\affiliation{Niels Bohr Institute, Jagtvej 155A, 2200 Copenhagen N, Denmark} 
+
+\author[0000-0001-9200-3441]{Laerte Andrade} % landrade@lna.br
+\affiliation{Laboratório Nacional de Astrofísica, R. Estados Unidos 154, Itajubá, MG, 37504-364, Brazil}
+
+\author{Pascal André} % pascal.andre9@free.fr
+\affiliation{ADAGIO, Bélesta Observatory, 31540 Bélesta, France} 
+
+\author[0009-0007-1444-9502]{Jonatã Arcas-Silva} % jonatasilva@on.br
+\affiliation{Observatório Nacional/MCTI, R. General José Cristino 77, Rio de Janeiro, RJ 20.921-400, Brasil}
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+\author[0000-0002-8254-6861]{Alper K. Ateş} % aka.alper@gmail.com
+\affiliation{İSTEK Belde Schools Observatory, Rasimağa Sk. No:7 D:4, 34664 Üsküdar/İstanbul Turkey}
+
+\author{David Lafuente Aznar} % davidzaragoza73@hotmail.com
+\affiliation{Lucky Star Observer Colaborator}
+
+%%%%%%%%%%%%%%%%%%%% B %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0002-9326-6400]{Michael Backes} % mbackes@unam.na
+\affiliation{Department of Physics, Chemistry \& Material Science, University of Namibia,
+340 Mandume Ndemufayo Avenue, Private Bag 13301, Windhoek, Namibia}
+\affiliation{Centre for Space Research, North-West University, Private Bag X6001, Potchefstroom 2520, South Africa}
+
+\author[0000-0002-3220-4871]{Mehmed Naim Bagiran} % mehmednaim@gmail.com 
+\affiliation{TURKSAT} 
+
+\author{Nelson Balcar} % nbalcar@sbcglobal.net
+\affiliation{Lucky Star Observer Colaborator}
+
+
+\author[0000-0002-6061-2784]{M. A. Barry} % tonybarry@mac.com
+\affiliation{Linden Observatory, Glossop Rd., Linden, NSW 2778 AUS}
+
+\author[0000-0003-1464-9276]{Khalid Barkaoui} % khalid.barkaoui@iac.es
+\affiliation{Instituto de Astrofísica de Canarias (IAC), C/ Vía Láctea, s/n, E-38205, La Laguna, Spain}
+\affiliation{Astrobiology Research Unit, Université de Liège, Allée du 6 Août 19C, B-4000 Liège, Belgium}
+\affiliation{Department of Earth, Atmospheric and Planetary Science, Massachusetts Institute of Technology, 77 Massachusetts Avenue, Cambridge, MA 02139, USA}
+
+\author[0009-0007-3652-2336]{Wolfgang Beisker} % wbeisker@iota-es.de
+\affiliation{International Occultation Timing Association / European Section e.V. (IOTA/ES), Am Brombeerhag 13, 30459 Hannover, Germany} 
+
+\author[0009-0004-6788-4047]{Kirk Bender} % umetempura@hotmail.com
+\affiliation{Depatartament of Astronomy, Cabrillo College, 6500 Soquel Dr Aptos, CA 95003, USA} 
+
+\author[0000-0001-6285-9847]{Zouhair Benkhaldoun} % zbenkhaldoun@sharjah.ac.ma
+\affiliation{Department of Applied Physics and Astronomy, University of Sharjah, United Arab Emirates.}
+\affiliation{Sharjah Academy for Astronomy, Space Sciences and Technology, University of Sharjah, United Arab Emirates} 
+\affiliation{Oukaimeden Observatory, High Energy Physics, Astrophysics and Geoscience Laboratory, FSSM, Cadi Ayyad University, Marrakesh, Morocco.}
+
+\author[0000-0002-1388-5907]{Svetlana Boeva} % sboeva@astro.bas.bg
+\affiliation{Institute of Astronomy and NAO, Bulgarian Academy of Sciences, 72 Tsarigradsko 5 Chaussee Blvd., 1784 Sofia, Bulgaria}
+
+\author{Eberhard H. R. Bredner} % eberhard@bredner.eu
+\affiliation{International Occultation Timing Association / European Section e.V. (IOTA/ES), Am Brombeerhag 13, 30459 Hannover, Germany}
+
+\author{Richard Busuttil} % richard.busuttil@open.ac.uk
+\affiliation{Faculty of Science, Technology, Engineering \& Mathematics, The Open University, Walton Hall, Milton Keynes MK7 6AA, UK}
+
+\author[0000-0001-9892-2406]{A.~Y.~Burdanov} % burdanov@mit.edu
+\affiliation{Department of Earth, Atmospheric and Planetary Science, Massachusetts Institute of Technology, 77 Massachusetts Avenue, Cambridge, MA 02139, USA}
+
+%%%%%%%%%%%%%%%%%%%% C %%%%%%%%%%%%%%%%%%%%
+
+\author{Oscar Canales} % ocanalesmoreno@gmail.com
+\affiliation{Lucky Star Observer Colaborator}
+
+\author[0000-0001-8216-9800]{Javier Zaragoza-Cardiel} % jzaragoza@cefca.es
+\affiliation{Centro de Estudios de F\'isica del Cosmos de Arag\'on (CEFCA), Plaza San Juan 1, 44001 Teruel, Spain}
+
+\author{V. Casanova} % casanova@iaa.es
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+\author[0000-0002-8675-4772]{Matheus Leal Castanheira} % mlcastanheira@gmail.com
+\affiliation{Universidade Estadual de Ponta Grossa, Av. General Carlos Cavalcanti - Uvaranas, Ponta Grossa - PR, 84030-000, Brazil} 
+
+\author{Peter Ceravolo} % ceravolo.peter@gmail.com
+\affiliation{Anarchist Mt. Observatory, British Columbia, Canada} 
+
+\author{Steven J. Conard} %steve.conard@comcast.net
+\affiliation{International Occultation Timing Association, (IOTA-US), 2760 SW Jewell Ave, Topeka, Kansas, USA}
+
+\author[0009-0003-1397-754X]{Luciano Negrello Correa} % lucianocorrea1298@gmail.com
+\affiliation{Universidade Estadual de Ponta Grossa, Av. General Carlos Cavalcanti - Uvaranas, Ponta Grossa - PR, 84030-000, Brazil} 
+
+\author[0000-0003-0340-7773]{Daniel V. Cotton}% dc@mira.org
+\affiliation{Monterey Institute for Research in Astronomy, 200 8th St., Marina, California, USA}
+%%%%%%%%%%%%%%%%%%%% D %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0003-4236-9642]{V. S. Dhillon} % vik.dhillon@sheffield.ac.uk
+\affiliation{Astrophysics Research Cluster, School of Mathematical and Physical Sciences, University of Sheffield, Sheffield, S3 7RH, UK}
+\affiliation{Instituto de Astrofísica de Canarias (IAC), C/ Vía Láctea, s/n, E-38205, La Laguna, Spain}
+
+\author[0009-0005-7046-9730]{Serena Diamond} % serena@was-ct.org
+\affiliation{Westport Astronomical Society, 182 Bayberry Lane, Westport, CT 06880, USA}
+
+\author{Vlad Dumitrescu} % vlad.dumitresco@gmail.com
+\affiliation{Lucky Star Observer Colaborator}
+
+\author{Joan Dunham} % business@occultations.org
+\affiliation{International Occultation Timing Association, (IOTA-US), 2760 SW Jewell Ave, Topeka, Kansas, USA}
+
+\author[0000-0001-7527-4207]{David W. Dunham} % dunham@starpower.net
+\affiliation{KinetX, Inc. Space Navigation and Flight Dynamics Practice}
+
+\author[0000-0003-4156-4825]{Christopher L. Duston} %  dustonc@merrimack.edu
+\affiliation{Merrimack College, N Andover, MA, 01845, USA} 
+
+%%%%%%%%%%%%%%%%%%%% E %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0002-9751-8089]{Eslam Elhosseiny} % eslam_elhosseiny@nriag.sci.eg 
+\affiliation{National Research Institute of Astronomy and Geophysics (NRIAG),  11421 Helwan, Cairo, Egypt}
+
+\author[0000-0002-9723-6823]{Orhan Erece} % orhanerece@gmail.com
+\affiliation{Türkiye National Observatories, TUG, 07070, Antalya, Türkiye} 
+\affiliation{Scientific and Technological Research Council of Türkiye (TÜBİTAK), 06680, Ankara, Türkiye} 
+
+\author[0009-0005-8712-9126]{Sila Eryilmaz} % sila.eryilmaz@tubitak.gov.tr
+\affiliation{Türkiye National Observatories, TUG, 07070, Antalya, Türkiye} 
+\affiliation{Scientific and Technological Research Council of Türkiye (TÜBİTAK), 06680, Ankara, Türkiye} 
+
+%%%%%%%%%%%%%%%%%%%% F %%%%%%%%%%%%%%%%%%%%
+
+\author[0009-0009-4604-9639]{Emilio J. Fernandez-García} % emifdez@iaa.es
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+\author[0000-0002-3187-5286]{Suleyman Fisek} % sfisek@istanbul.edu.tr
+\affiliation{Department of Astronomy and Space Sciences, Faculty of Science, Istanbul University, 34116 Istanbul, Türkiye} 
+\affiliation{Istanbul University Observatory Research and Application Center, Istanbul University, 34116 Istanbul, Türkiye}
+
+\author[0000-0002-9643-7543]{R. Scott Fisher} % rsf@uoregon.edu
+\affiliation{University of Oregon, Department of Physics}
+\affiliation{Pine Mountain Observatory}
+
+\author{Clyde Foster} % clyde@icon.co.za
+\affiliation{Astronomical Society of Southern Africa} 
+
+\author[0000-0001-5327-7781]{Eric Frappa} % frappa@laposte.net
+\affiliation{Euraster, 8 rue du tonnelier 46100 Faycelles, France.} 
+
+\author[0000-0002-0474-0896]{Antonio Frasca} % antonio.frasca@inaf.it
+\affiliation{INAF - Osservatorio Astrofisico di Catania, via S. Sofia 78, 95123 Catania, Italy} 
+
+\author[0009-0002-3439-8179]{Jonah Frey} % jonahfrey8@protonmail.com
+\affiliation{Westport Astronomical Society, 182 Bayberry Lane, Westport, CT 06880, USA}
+
+%%%%%%%%%%%%%%%%%%%% G %%%%%%%%%%%%%%%%%%%%
+
+\author[0009-0006-8584-1416]{José María Gómez-Limón Gallardo} % jgomez@iaa.es
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+\author[0000-0003-3995-9633]{Jose Luis Maestre Garcia} % jlmaestre43@hotmail.com
+\affiliation{Observatorio de Albox - Almeria (MPC Z90)}  
+
+\author{Dave Gault} % djgault57@gmail.com
+\affiliation{Trans Tasman Occultation Alliance (TTOA), P.O. Box 3181, Wellington, New Zealand} 
+
+\author[0000-0002-8855-3923]{Kosmas Gazeas} % kgaze@physics.auth.gr
+\affiliation{Section of Astrophysics, Astronomy and Mechanics, Department of Physics, National and Kapodistrian University of Athens, GR-15784 Zografos, Athens, Greece} 
+
+\author[0009-0005-7316-6671]{Kai Getrost} % kaigetrost@gmail.com
+\affiliation{International Occultation Timing Association, (IOTA-US), 2760 SW Jewell Ave, Topeka, Kansas, USA}
+
+\author[0000-0003-1462-7739]{Micha\"el Gillon} % michael.gillon@uliege.be
+\affiliation{Astrobiology Research Unit, Universit\'e de Li\`ege, All\'ee du 6 ao\^ut 19, Li\`ege 4000, Belgium} 
+
+\author[0009-0001-2633-6376]{Alan Gilmore} % alan.gilmore@canterbury.ac.nz
+\affiliation{University of Canterbury Mt John Observatory} 
+
+\author{Robert Glassey} % robglassey741@gmail.com
+\affiliation{Canterbury Astronomical Society, 218 Bells Road, West Melton 7671, Canterbury, New Zealand}
+
+\author{Bruce Gowe} % robglassey741@gmail.com
+\affiliation{Penticton Secondary School, 158 Eckhardt Ave E, Penticton BC, Canada}
+
+\author[0009-0009-8680-5742]{K. D. Green} % kgreen@newhaven.edu
+\affiliation{University of New Haven, West Haven, CT 06516 USA} 
+
+%%%%%%%%%%%%%%%%%%%% H %%%%%%%%%%%%%%%%%%%%
+
+\author{William Hanna} % whhanna@me.com
+\affiliation{Trans Tasman Occultation Alliance (TTOA), P.O. Box 3181, Wellington, New Zealand}
+
+\author{Nicholas J. Haigh} % happylimpet@hotmail.com
+\affiliation{Lucky Star Observer Colaborator}
+
+\author{Dean Hooper} % dean@hooper.net.au
+\affiliation{Lucky Star Observer Colaborator}
+
+\author[0000-0002-0835-225X]{Kamil Hornoch} % k.hornoch@centrum.cz
+\affiliation{Astronomical Institute of the Czech Academy of Sciences, Fri\v{c}ova 298, CZ-251 65 Ond\v{r}ejov, Czech Republic}
+
+%%%%%%%%%%%%%%%%%%%% I %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0002-1134-4015]{Dragana Ili{\'c}} % 
+\affiliation{Department of Astronomy, Faculty of Mathematics, University of Belgrade, Studentski trg 16, 11000 Belgrade, Serbia} 
+\affiliation{Hamburger Sternwarte, Universit{\"a}t Hamburg, Gojenbergsweg 112, D-21029 Hamburg, Germany}
+
+%%%%%%%%%%%%%%%%%%%% J %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0002-3100-4632]{Cristóvão Jacques} % cjacqueslf@gmail.com
+\affiliation{SONEAR Observatory – CEAMIG, Caeté, Minas Gerais, Brazil}
+\affiliation{Centro de Estudos Astronômicos de Minas Gerais (CEAMIG), Belo Horizonte, Brazil}
+
+\author{Felix~Jankowsky} % felix.jankowsky@lsw.uni-heidelberg.de
+\affiliation{German Center for Astrophysics (DZA), Postplatz 1, 02826 Görlitz, Germany}
+\affiliation{Heidelberg State Observatory (LSW), Koenigstuhl 12, 69117 Heidelberg, Germany}
+
+\author[0000-0001-8923-488X]{Emmanuel Jehin} % ejehin@uliege.be
+\affiliation{Space Sciences, Technologies and Astrophysics Research (STAR) Institute, University of Liège, Liège, Belgium}
+
+%%%%%%%%%%%%%%%%%%%% K %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0002-0854-7858]{Selami Kalkan} % kalkan.selami@gmail.com
+\affiliation{Ondokuz Mayıs University Observatory Samsun/Türkiye} 
+
+\author[0009-0000-3320-6257]{Roxanne Kamin} % rlkamin@prodigy.net
+\affiliation{Naylor Observatory, Lewisberry, PA} 
+
+\author[0000-0001-8049-196X]{Monika K. Kamińska} % mf@amu.edu.pl
+\affiliation{Astronomical Observatory Institute, Faculty of Physics and Astronomy, Adam Mickiewicz University, ul. Sloneczna 36, 60-286 Poznan, Poland} 
+
+\author[0000-0002-9925-534X]{Shai Kaspi} % shaik@tauex.tau.ac.il
+\affiliation{School of Physics and Astronomy and Wise Observatory, Tel Aviv University, Tel Aviv 6997801, Israel}
+
+\author[0000-0001-7032-5255]{J. J. Kavelaars} % JJ.Kavelaars@nrc-cnrc.gc.ca
+\affiliation{National Research Council of Canada, Herzberg Astronomy and Astrophysics Research Centre, 5071 W. Saanich Rd. Victoria, BC, V9E 2E7, Canada}
+\affiliation{Department of Physics and Astronomy, University of Victoria, Elliott Building, 3800 Finnerty Road, Victoria, BC V8P 5C2, Canada}
+\affiliation{Department of Physics \& Astronomy, University of British Columbia, 6224 Agricultural Road, Vancouver, BC V6T~1Z1, Canada}
+
+\author[0000-0003-2728-9185]{Stephen Kerr} % Steve.Kerr@outlook.com.au
+\affiliation{Trans Tasman Occultation Alliance (TTOA), P.O. Box 3181, Wellington, New Zealand} 
+
+\author[0000-0001-8670-8365]{Ulrich Kolb} % Ulrich.Kolb@open.ac.uk
+\affiliation{Faculty of Science, Technology, Engineering \& Mathematics, The Open University, Walton Hall, Milton Keynes MK7 6AA, UK}
+
+\author[0000-0003-1890-3366]{Richard Kom\v{z}\'{\i}k} % rkomzik@ta3.sk
+\affiliation{Astronomical Institute, Slovak Academy of Sciences, 059\,60 Tatransk\'{a} Lomnica, Slovakia}
+
+\author[0000-0002-8615-4048]{Dogan T. Koseoglu} % dogank@trgozlemevleri.gov.tr
+\affiliation{Türkiye National Observatories, TUG, 07070, Antalya, Türkiye}
+
+\author[0000-0001-8858-3420]{Mike Kretlow} % mike@kretlow.de
+\affiliation{German Center for Astrophysics (DZA), Postplatz 1, 02826 Görlitz, Germany} 
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain} 
+
+\author[0009-0004-1247-8308]{Sangeeta Kuchibhotla} % sangeeta.kuchibh@gmail.com
+\affiliation{John J. McCarthy Observatory, 388 Danbury Rd, New Milford, CT 06776, USA}
+
+%%%%%%%%%%%%%%%%%%%% L %%%%%%%%%%%%%%%%%%%%
+
+\author{Jean Lecacheux} % jean.lecacheux36@orange.fr
+\affiliation{Meudon Observatory, 5 Place Janssen, 92190-Meudon, France}
+
+\author[0009-0006-4865-6422]{Arnaud Leroy} % arnaudastro@yahoo.fr
+\affiliation{Uranoscope de l'Ile de France, Allée Camille Flammarion 77220 Gretz-Armainvilliers , France - -Planète Sciences, 10 rue du Marquis de Raies, 91080 Evry-Courcourronnes, France}  
+
+\author[0000-0002-0490-1469]{Alexios Liakos} % alliakos@noa.gr
+\affiliation{Institute for Astronomy, Astrophysics, Space Applications \& Remote Sensing, National Observatory of Athens, I. Metaxa \& Pavlou St., GR15236, Athens, Greece} 
+
+\author[0000-0003-3433-6269]{Luana Liberato} % luana.liberato@oca.eu
+\affiliation{Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, Bd de l’Observatoire, CS 34229, 06304 Nice Cedex 4, France}
+
+\author{Peter Lindner} % peter.lindner@arcor.de
+\affiliation{Lucky Star Observer Colaborator}
+
+\author[0000-0001-7221-855X]{S. P. Littlefair} % s.littlefair@sheffield.ac.uk
+\affiliation{Astrophysics Research Cluster, School of Mathematical and Physical Sciences, University of Sheffield, Sheffield, S3 7RH, UK} 
+
+%%%%%%%%%%%%%%%%%%%% M %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0003-0806-5194]{Jose M. Madiedo} % madiedo@uhu.es
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+\author{Natalio Maícas} % nmaicas@gmail.com
+\affiliation{Centro de Estudios de F\'isica del Cosmos de Arag\'on (CEFCA), Plaza San Juan 1, 44001 Teruel, Spain}
+
+\author[0000-0002-0866-1802]{Marcio Malacarne} % marcio.malacarne@gmail.com
+\affiliation{Universidade Federal do Espírito Santo (UFES), Av. Fernando Ferrari, 514, Campus Universitário de Goiabeiras, Vitória, Espírito Santo – CEP 29.075.910} 
+\affiliation{Instituto Nacional de Pesquisas Espaciais (INPE),
+Av. dos Astronautas, 1758, Jardim da Granja, São José dos Campos - SP, CEP 12227-010}
+
+\author{Paul Maley} % pauldmaley6@gmail.com
+\affiliation{International Occultation Timing Association, (IOTA-US), 2760 SW Jewell Ave, Topeka, Kansas, USA}
+
+\author{Jan Mánek} % janmanek@volny.cz
+\affiliation{Czech Astronomical Society (Occultation Section)}
+
+\author[0000-0002-1627-9611]{Anna Marciniak} % am@amu.edu.pl
+\affiliation{Astronomical Observatory Institute, Faculty of Physics and Astronomy, Adam Mickiewicz University, ul. Sloneczna 36, 60-286 Poznan, Poland} 
+
+\author{Patrick Martinez} % patrick.martinez31450@gmail.com
+\affiliation{ADAGIO, Bélesta Observatory, 31540 Bélesta, France}
+
+\author[0000-0002-5347-5718]{Ramón Iglesias-Marzoa} % riglesias@cefca.es
+\affiliation{Centro de Estudios de F\'isica del Cosmos de Arag\'on (CEFCA), Plaza San Juan 1, 44001 Teruel, Spain}
+
+\author{Graeme McKay}  %gnmckay@xtra.co.nz
+\affiliation{Lucky Star Observer Colaborator}
+
+\author{Steve Messner} % stevem2@zohomail.com
+\affiliation{International Occultation Timing Association, (IOTA-US), 2760 SW Jewell Ave, Topeka, Kansas, USA}
+
+\author[0009-0000-8334-9352]{Zdeněk Moravec} % moravec@hapteplice.cz
+\affiliation{Observatory and Planetarium Teplice, Kopernikova 3062, 415 01 Teplice, Czech Republic} 
+
+\author[0009-0006-2382-3650]{Eduardo Fonseca Morato} 
+\affiliation{Federal University of Technology - Paraná (PPGFA/UTFPR-Curitiba), Av. Sete de Setembro, 3165, CEP 80230-901 - Curitiba - PR - Brazil}
+
+%%%%%%%%%%%%%%%%%%%% N %%%%%%%%%%%%%%%%%%%%
+
+\author{Messias Fidêncio Neto} % messiasf@usp.br
+\affiliation{Observatório Abrahão de Moraes - Instituto de Astronomia Geofísica e Ciências Atmosférica - USP. Rua do Matão 1226 Cidade Universitária, São Paulo - SP.} 
+
+\author{John Newman} % johncnewman@optusnet.com.au
+\affiliation{Trans Tasman Occultation Alliance (TTOA), P.O. Box 3181, Wellington, New Zealand}  
+
+\author[0009-0007-7900-4811]{Vadim Nikitin} % nikitin@rocketmail.com
+\affiliation{International Occultation Timing Association, (IOTA-US), 2760 SW Jewell Ave, Topeka, Kansas, USA}
+
+\author[0009-0006-2600-196X]{Richard Nolthenius} %rinolthe@cabrillo.edu
+\affiliation{Depatartament of Astronomy, Cabrillo College, 6500 Soquel Dr Aptos, CA 95003, USA}
+
+\author[0000-0003-2026-1630]{Peter Nosworthy} % tnoswonky@gmail.com
+\affiliation{Trans Tasman Occultation Alliance (TTOA), P.O. Box 3181, Wellington, New Zealand}
+
+
+%%%%%%%%%%%%%%%%%%%% O %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0002-8986-6681]{Mohammad Odeh} % mshodeh@gmail.com
+\affiliation{International Astronomical Center (IAC), Al-Khatim Observatory, Abu Dhabi, United Arab Emirates} 
+
+\author[0000-0002-6293-9940]{W. Ogloza} % ogloza@uken.krakow.pl
+\affiliation{University of National Education Commission}
+
+\author[0009-0002-9633-3039]{Sibel Otken} % sibel.otken@ogr.iu.edu.tr
+\affiliation{Department of Astronomy and Space Sciences, Faculty of Science, Istanbul University, 34116 Istanbul, Türkiye}  
+
+\author[0000-0002-0292-7059]{Sacit Özdemir} % sacit.ozdemir@ankara.edu.tr
+\affiliation{Department of Astronomy and Space Sciences, Ankara University, Science Faculty, Tandoğan, Ankara, 06100, Turkey} 
+
+%%%%%%%%%%%%%%%%%%%% P %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0001-5449-2467]{Andr\'as P\'al} %apal@szofi.net
+\affiliation{Konkoly Observatory, HUN-REN CSFK, MTA Centre of Excellence, Konkoly Thege M. \'ut 15-17, Budapest, 1121, Hungary}
+
+\author{Ashley Pennell} % ashpennell@gmail.com
+\affiliation{Dunedin Astronomical Societies Beverly Begg Observatory IAU R58} 
+
+\author{Amauri Pereira} 
+\affiliation{Colégio Estadual do Paraná (CEP), Av. João Gualberto, 250 - Centro, Curitiba - PR, 80030-000}
+
+\author[0000-0001-9707-2091]{Carles Perello} % rigilk436@gmail.com
+\affiliation{International Occultation Timing Association / European Section e.V. (IOTA/ES), Am Brombeerhag 13, 30459 Hannover, Germany} 
+\affiliation{Agrupació Astronomica de Sabadell, Carrer Prat de la Riba s/n, Sabadell, ES}
+
+\author[0000-0002-6703-5406]{Jean Perkins} % jp@mira.org
+\affiliation{Monterey Institute for Research in Astronomy, 200 8th St., Marina, California, USA}
+
+\author{Konstantin von Poschinger} % KPoschinger@T-Online.de
+\affiliation{Lucky Star Observer Colaborator}
+
+\author[0000-0002-6829-3407]{Thiago do Prado}
+\affiliation{Federal University of Technology - Paraná (PPGFA/UTFPR-Curitiba), Av. Sete de Setembro, 3165, CEP 80230-901 - Curitiba - PR - Brazil}
+
+\author[0000-0003-3599-516X]{Theodor Pribulla} % pribulla@ta3.sk
+\affiliation{Astronomical Institute, Slovak Academy of Sciences, 059\,60 Tatransk\'{a} Lomnica, Slovakia}
+
+%%%%%%%%%%%%%%%%%%%% Q %%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%% R %%%%%%%%%%%%%%%%%%%%
+
+\author{Sohrab Rahvar} % rahvar@sharif.edu
+\affiliation{Perimeter Institute for Theoretical Physics, Waterloo, ON N2L 2Y5, Canada} 
+
+\author[0009-0008-2716-2794]{Giovana Ramon} % giovana.ramon@unesp.br
+\affiliation{UNESP - São Paulo State University, Grupo de Dinâmica Orbital e Planetologia, Av. Ariberto Pereira da Cunha, 333, Guaratinguetá, 12516-410, SP, Brazil} 
+
+\author[0000-0003-3786-3486]{Seth Redfield} % sredfield@wesleyan.edu
+\affiliation{Astronomy Department and Van Vleck Observatory, Wesleyan University, 96 Foss Hill Drive, Middletown, CT 06459, USA}
+
+\author{Claudine Rinner} % claudine.rinner@laposte.net
+\affiliation{Lucky Star Observer Colaborator}
+
+\author[0000-0002-0289-5851]{Jean-Pierre Rivet} % jean-pierre.rivet@oca.eu
+\affiliation{Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, France} 
+
+\author[0009-0003-6427-6065]{Johannes Antunes Nascimento Rodrigues} % johannes.anr@gmail.com
+\affiliation{Federal University of Technology - Paraná (PPGFA/UTFPR-Curitiba), Av. Sete de Setembro, 3165, CEP 80230-901 - Curitiba - PR - Brazil}
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+\author{Antonio Román-Reche} % rechejaro@gmail.com
+\affiliation{Sociedad Astronómica Granadina (SAG)} 
+
+\author[0000-0002-6085-3182]{Flavia Luane Rommel} % flavialuane.rommel@ucf.edu
+\affiliation{Florida Space Institute, University of Central Florida, 12354 Research Parkway, Partnership I, Room 211, 32826 Orlando, USA.}
+\affiliation{Laboratório Interinstitucional de e-Astronomia - LIneA, Av. Pastor Martin Luther King Jr 126, CEP: 20765-000 Rio de Janeiro, RJ, Brasil}
+
+%%%%%%%%%%%%%%%%%%%% S %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0003-3194-5237]{T. de Santana} % t.santana@unesp.br
+\affiliation{Institute for Astronomy and Astrophysics, University of Tübingen, Auf der Morgenstelle 10, 72076 Tübingen}
+
+\author[0000-0002-0143-9440]{T. Santana-Ros} % tsantanaros@icc.ub.edu
+\affiliation{Departamento de F\'{\i}sica, Ingenier\'{\i}a de Sistemas y Teor\'{\i}a de la Se\~{n}al, Universidad de Alicante, Carr. San Vicente del Raspeig, s/n, 03690 San Vicente del Raspeig, Alicante, Spain} 
+\affiliation{Institut de Ci\`encies del Cosmos (ICCUB), Universitat de Barcelona (UB), c. Mart\'i Franqu\`es, 1, 08028 Barcelona, Catalonia, Spain}
+
+\author{Antoni Selva} % antoni.selva@gmail.com
+\affiliation{Centre Astronòmic del Pedraforca (CAP), Saldes, Spain}
+\affiliation{International Occultation Timing Association / European Section e.V. (IOTA/ES), Am Brombeerhag 13, 30459 Hannover, Germany} 
+
+\author[0000-0002-0341-3738]{Christoph M. Schaefer} % christoph.schaefer@uni-tuebingen.de
+\affiliation{Institute for Astronomy and Astrophysics, University of Tübingen, Auf der Morgenstelle 10, 72076 Tübingen}
+
+\author{Andrew Scheck} % schecae1@gmail.com
+\affiliation{International Occultation Timing Association, Fountain Hills, AZ 85269, USA}
+
+\author[0009-0000-2929-3909]{Carles Schnabel} % schnabelcarles@gmail.com
+\affiliation{Agrupació Astronòmica de Sabadell}  
+\affiliation{International Occultation Timing Association / European Section e.V. (IOTA/ES), Am Brombeerhag 13, 30459 Hannover, Germany}  
+
+\author{Olivier Schreurs} % astroliver@gmail.com
+\affiliation{Observatoire de Nandrin, Société Astronomique de Liège, Belgium}
+
+\author[0009-0006-0247-755X]{Andreas Schweizer} % aschweiz@mac.com
+\affiliation{International Occultation Timing Association / European Section e.V. (IOTA/ES), Am Brombeerhag 13, 30459 Hannover, Germany}  
+\affiliation{Stellar Occultation Timing Association Switzerland (SOTAS)}
+\affiliation{Sternwarte Bülach Observatory, MPC 167}
+
+\author{M. Serra-Ricart} % mserra@iac.es
+\affiliation{Light Bridges, SL. Observatorio Astronómico del Teide. Carretera del Observatorio del Teide, s/n, Güímar, Santa Cruz de Tenerife, Spain}
+\affiliation{Instituto de Astrofísica de Canarias (IAC), C/ Vía Láctea, s/n, E-38205, La Laguna, Spain}
+\affiliation{Departamento de Astrofísica, Universidad de La Laguna, Avda. Astrofísico Francisco Sánchez, 38206 La Laguna, Tenerife, Spain}
+
+\author{Ned Smith} % smithned753@gmail.com
+\affiliation{International Occultation Timing Association, (IOTA-US), 2760 SW Jewell Ave, Topeka, Kansas, USA}
+\affiliation{Barnard Astronomical Society, Chattanooga, TN}
+
+\author[0000-0001-9328-2905]{Colin Snodgrass} %csn@roe.ac.uk
+\affiliation{Institute for Astronomy, University of Edinburgh, Royal Observatory, Edinburgh EH9 3HJ, UK}
+
+\author[0000-0002-6909-192X]{Eda Sonbas} % edasonbas@gmail.com
+\affiliation{Department of Physics, Faculty of Arts and Science, Ad{\i}yaman University, Ad{\i}yaman 02040, T\"{u}rkiye}
+\affiliation{Department of Physics, The George Washington University, Washington, DC 20052, USA}
+
+\author{A. Sota}
+\affiliation{Instituto de Astrofı́sica de Andalucı́a (IAA-CSIC), Glorieta de la Astronomı́a s/n, 18008 Granada, Spain}
+
+\author[0000-0002-1666-5141]{Rafael Ribeiro de Sousa} % r.sousa@unesp.br
+\affiliation{UNESP - São Paulo State University, Grupo de Dinâmica Orbital e Planetologia, Av. Ariberto Pereira da Cunha, 333, Guaratinguetá, 12516-410, SP, Brazil}
+
+\author[0000-0002-5437-8928]{Fabio Augusto Spina} 
+\affiliation{Federal University of Technology - Paraná (PPGFA/UTFPR-Curitiba), Av. Sete de Setembro, 3165, CEP 80230-901 - Curitiba - PR - Brazil}
+\affiliation{Colégio Estadual do Paraná (CEP), Av. João Gualberto, 250 - Centro, Curitiba - PR, 80030-000}
+
+\author{Theodore Swift} %tjswift@omsoft.com
+\affiliation{International Occultation Timing Association, (IOTA-US), 2760 SW Jewell Ave, Topeka, Kansas, USA}
+
+\author[0000-0002-1698-605X]{R\'obert Szak\'ats} % szakats.robert@csfk.org
+\affiliation{HUN-REN Research Centre for Astronomy and Earth Sciences, Konkoly Observatory, Konkoly Thege Miklós út 15-17., H-1121 Budapest, Hungary}
+\affiliation{Research Centre for Astronomy and Earth Sciences, MTA Centre of Excellence, Konkoly Thege Miklós út 15-17., H-1121 Budapest, Hungary}
+
+%%%%%%%%%%%%%%%%%%%% T %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0003-1423-5516]{Ali Takey} % ali.takey@nriag.sci.eg
+\affiliation{National Research Institute of Astronomy and Geophysics (NRIAG),  11421 Helwan, Cairo, Egypt}
+
+\author[0000-0003-0725-0080]{Mohammad F. Talafha} % mtalafha@sharjah.ac.ae
+\affiliation{Universty of Sharjah, Sharjah Academy of Astronomy, Space Sciences and Technology, SAASST, Sharjah City, Sharjah, 27272, United Arab Emirates} 
+
+\author{Ramachrisna Teixeira} % teixeira@astro.iag.usp.br
+\affiliation{Observatório Abrahão de Moraes - Instituto de Astronomia Geofísica e Ciências Atmosférica - USP. Rua do Matão 1226 Cidade Universitária, São Paulo - SP.} 
+
+\author{Zahide Terzioğlu} % zahideterzioglu@gmail.com
+\affiliation{Department of Astronomy and Space Sciences, Ankara University, Science Faculty, Tandoğan, Ankara, 06100, Turkey} 
+
+\author[0009-0009-9148-2159]{Qiushi Chris Tian} % qiushi.tian@outlook.com
+\affiliation{Astronomy Department and Van Vleck Observatory, Wesleyan University, 96 Foss Hill Drive, Middletown, CT 06459, USA}
+\affiliation{Leiden Observatory, Leiden University, P.O. Box 9513, 2300 RA Leiden, The Netherlands}
+
+\author[0000-0002-6034-4900]{Vagelis Tsamis} % vtsamis@aegean.gr
+\affiliation{Sparta Astronomy Association, Amyklon 22, 15231 Halandri, Greece}
+
+%%%%%%%%%%%%%%%%%%%% U %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0002-8056-4214]{Eyüp Kaan Ülgen} % k.ulgen90@gmail.com
+\affiliation{Huawei Türkiye Ar-Ge Merkezi, 34768, İstanbul, Türkiye}
+
+%%%%%%%%%%%%%%%%%%%% V %%%%%%%%%%%%%%%%%%%%
+
+\author[0009-0008-5761-3701]{Oliver Vince} % ovince@aob.rs
+\affiliation{Astronomical Observatory, Volgina 7, 11060 Belgrade, Serbia} 
+\affiliation{Shanghai Astronomical Observatory, Chinese Academy of Sciences, 80 Nandan Road, Shanghai 200030, Peopleʼs Republic of China}
+
+\author[0000-0001-7423-7498]{Marcos Rincon Voelzke} % mrvoelzke@hotmail.com
+\affiliation{Cruzeiro do Sul University, R. Galvao Bueno 868, Sao Paulo, SP, 01506-000, Brazil}
+
+%%%%%%%%%%%%%%%%%%%% W %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0003-2778-4047]{Christian Weber} % dr.-ing_c.weber@gmx.net
+\affiliation{International Occultation Timing Association / European Section e.V. (IOTA/ES), Am Brombeerhag 13, 30459 Hannover, Germany}  
+
+\author[0000-0003-2415-2191]{Julien de Wit} % jdewit@mit.edu
+\affiliation{Department of Earth, Atmospheric and Planetary Science, Massachusetts Institute of Technology, 77 Massachusetts Avenue, Cambridge, MA 02139, USA}
+
+%%%%%%%%%%%%%%%%%%%% X %%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%% Y %%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%% Z %%%%%%%%%%%%%%%%%%%%
+
+\author[0000-0001-5836-9503]{Michal Zejmo} % mzejmo@uz.zgora.pl
+\affiliation{Janusz Gil Institute of Astronomy
+University of Zielona Gora, Poland}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+%% Note that the \and command from previous versions of AASTeX is now
+%% depreciated in this version as it is no longer necessary. AASTeX 
+%% automatically takes care of all commas and "and"s between authors names.
+
+%% AASTeX 6.31 has the new \collaboration and \nocollaboration commands to
+%% provide the collaboration status of a group of authors. These commands 
+%% can be used either before or after the list of corresponding authors. The
+%% argument for \collaboration is the collaboration identifier. Authors are
+%% encouraged to surround collaboration identifiers with ()s. The 
+%% \nocollaboration command takes no argument and exists to indicate that
+%% the nearby authors are not part of surrounding collaborations.
+
+%% Mark off the abstract in the ``abstract'' environment. 
+\begin{abstract}
+
+We present results from 28 stellar occultations by the large Trans-Neptunian Object (50000)~Quaoar registered between 2018 and 2025. By performing a joint analysis of this occultation data-set, along with other 9 published events, we were able to fit an oblate ellipsoid shape, with equatorial semi-axes, $a$ and $b$ of $566.1^{+2.5}_{-2.2}$~km, and a polar semi-axis, $c$, of $511.2^{+3.6}_{-3.7}$~km. It provides an equivalent volumetric diameter of 1094.4~$\pm$~4.6~km and polar oblateness of 0.097~$\pm$~0.011. Considering an absolute magnitude of $H=2.79\pm0.35$, we derive a\st{n} geometric albedo of $p_{\rm V}=0.125\pm0.038$. \st{We have derived a new upper limit to the presence of a CH{$_4$} atmosphere of 1.5~nano~bar, and we also provide} {\color{red}We have derived new upper limits to the surface pressure of a CH$_4$ atmosphere of 0.15 nbar (1$\sigma$) and 0.65 nbar (3$\sigma$). We also provide} a table with the 36 new astrometric positions for Quaoar. Using the new system mass derived from Weywot's orbit around Quaoar, we calculated a density of 1.760~$\pm$~0.109~g/cm$^3$. Moreover, from the derived size and rotation period (8.8394~$\pm$~0.0002 hours \citep{Ortiz_2003}), we calculate that, if Quaoar is in Maclaurin hydrostatic equilibrium state, it would have a density of 1.859~$\pm$~0.200~g/cm$^3$. This result, within the error bars, is compatible with the value we found. Therefore, this work shows that Quaoar can be a Maclaurin object, being eligible as a dwarf planet. 
+
+\end{abstract}
+
+%% Keywords should appear after the \end{abstract} command. 
+%% The AAS Journals now uses Unified Astronomy Thesaurus concepts:
+%% https://astrothesaurus.org
+%% You will be asked to selected these concepts during the submission process
+%% but this old "keyword" functionality is maintained in case authors want
+%% to include these concepts in their preprints.
+\keywords{Quaoar --- trans-Neptunian Object --- Stellar occultation --- Maclaurin equilibrium}
+
+%% From the front matter, we move on to the body of the paper.
+%% Sections are demarcated by \section and \subsection, respectively.
+%% Observe the use of the LaTeX \label
+%% command after the \subsection to give a symbolic KEY to the
+%% subsection for cross-referencing in a \ref command.
+%% You can use LaTeX's \ref and \label commands to keep track of
+%% cross-references to sections, equations, tables, and figures.
+%% That way, if you change the order of any elements, LaTeX will
+%% automatically renumber them.
+%%
+%% We recommend that authors also use the natbib \citep
+%% and \citet commands to identify citations.  The citations are
+%% tied to the reference list via symbolic KEYs. The KEY corresponds
+%% to the KEY in the \bibitem in the reference list below. 
+
+\section{\textbf{Introduction}}\label{sec:intro}
+
+Since the first stellar occultation by (50000) Quaoar observed in 2011 \citep{Person_2011, Ribas_2013}, knowledge about this object has steadily increased. In total, Quaoar's shadow has been detected during 36 distinct stellar occultation events, though only restricted analysis of 13 of these events have been published so far (see Table \ref{tab:ev list}). 
+%\citep{Person_2011, Ribas_2013, Arimatsu_2019, Morgado_2023, Pereira_2023, Ribas_2025}.
+Furthermore, two rings outside the Roche Limit were found around Quaoar \citep{Morgado_2023,Pereira_2023}.
+
+A stellar occultation occurs when a solar system object passes in front of a background star, temporarily blocking its light and casting a shadow at a given location. Each observational detection of the object's shadow at different points on the ground provides a positive chord (i.e., a\st{n} unidimensional measurement of its profile), while non-detections are called negative chords and can constrain the object's size and position (when associated with positive detections) \citep{Sicardy_2024}.
+
+
+\st{In total, 107 positive chords were detected across Quaoar} {\color{red}In this work, we present 83 new positive chords for Quaoar, out of a total dataset of 107 positive chords}, not counting additional observations made with instruments that simultaneously acquired data in multiple filters. 
+This extensive set of occultations over diverse epochs allows for a comprehensive analysis of the global properties of Quaoar, such as those made for Chariklo \citep{Leiva_2017, Morgado_2021}, 2002~KX$_{14}$ \citep{Rizos_2025}, 2003~AZ$_{84}$ \citep{dias_2017} and others. 
+
+Quaoar is one of the largest Trans‑Neptunian Objects (TNOs) known to date. Because it is not in mean motion resonance with Neptune, Quaoar is classified as a classical Kuiper belt object, \st{(cubewano),} and its orbital inclination ($>$8°) places it among the dynamically hot population \citep{Lykawka_2007}. 
+%Early size estimates show a large discrepancy for Quaoar's diameter and have big error bars, for example, data derived from direct imaging find diameter of 1,260~$\pm$~190~km \citep{Brown_2004}, while thermal measurements initially suggested 853~$\pm$~199~km \citep{Stansberry_2008}. Subsequent combined analyzes produced values of 890~$\pm$~70~km \citep{Fraser_2010} and later 1,074~$\pm$~138~km \citep{Fornasier_2013}. 
+The first multi‑chord stellar occultation by Quaoar reported by \citet{Ribas_2013} %marked a major advance, reducing the size uncertainty to the kilometer scale. \citet{Ribas_2013} 
+derived an equivalent diameter of 1,110~$\pm$~5~km, assuming a Maclaurin spheroid shape with equatorial radius 572.5~$\pm$~20.5~km and polar oblateness of 0.0917~$\pm$~0.0222. In 2022, a ten‑chord occultation reported by \citet{Pereira_2023} produced a sky-plane ellipse fit with semi‑major axis 579.5~$\pm$~4.0~km and apparent flattening 0.12~$\pm$~0.01, consistent with \citet{Ribas_2013} projection. Finally, \citet{Kiss_2024} combined \citet{Ribas_2013} occultation data with K2 photometry and Herschel PACS thermal light curves to obtain an equivalent diameter of 1,090~$\pm$~40~km.
+
+%Quaoar has a known satellite, Weywot, whose orbital parameters were recently improved. 
+Weywot, Quaoar's known satellite, was discovered in 2007 \citep{Brown_2007}, and its first orbit determinations were given by \cite{Vachier_2012} and \cite{Fraser_2013}. Using four stellar occultations by Weywot, 
+%Quaoar's known satellite,
+\cite{Ribas_2025} derived precise relative positions, which were used to improve its orbital parameters and derive the system mass (1.208~$\pm$~0.063~$\times$10$^{21}$~kg.).
+%, thanks to the use of stellar occultation-derived relative positions \citep{Ribas_2025}.
+Weywot orbits Quaoar at a distance of 13,309~$\pm$~231~km, with an eccentricity of 0.018~$\pm$~0.016 and an orbital inclination relative to the Ecliptic of 38.0$^\circ$~$\pm$~1.4$^\circ$, yielding an orbital period of 12.431013~$\pm$~0.00021~days. \citet{Ribas_2025} have also determined Weywot’s orbital pole as $\alpha_W$:~266.9$^\circ$~$\pm$~1.5$^\circ$ and $\delta_W$:~51.9$^\circ$~$\pm$~1.4$^\circ$.
+%and system mass, 1.208~$\pm$~0.063~$\times$10$^{18}$~kg. 
+%These orbital parameters constitute a component of the field to refine our understanding of Quaoar. Knowing both the satellite's orbit and the primary's shape enables us to determine, for example, whether Quaoar is in tidal hydrostatic equilibrium or to derive its density when combined with the shape model.
+
+Additionally, as mentioned, Quaoar possesses two known rings \citep{Morgado_2023, Pereira_2023}. More recently, a new opaque structure has been detected at a distance of ~5{,}700~km from the main body center, indicating that more material is present around it \citep{Nolthenius_2025}.  The outer ring (QR1) orbits Quaoar at a distance of 4,057~$\pm$~5~km, with its pole orientation given by $\alpha_{QR}$: 259.82~$\pm$~0.23$^\circ$ and $\delta_{QR}$: 53.45~$\pm$~0.3$^\circ$ \citep{Pereira_2023}, and the inner (QR2) at 2,520~$\pm$~20~km, with the same pole. There is a small discrepancy between the orientation of Quaoar's ring system \citep{Pereira_2023} and Weywot's orbit \citep{Ribas_2025}, causing an inclination between the two orbital planes of $4.8 \pm 1.4^{\circ}$. 
+
+{\color{red} There is no current evidence indicating that Weywot significantly interferes with the stability of Quaoar's rings. Therefore, its orbital inclination is consistent with current ring models \citep{Rodriguez_2023}. Nevertheless, studies by the authors of this paper are currently underway to verify if Weywot and it's orbital characteristics are related to Quaoar's 3D shape, and whether it could influence the object's figure, potentially leading to a specific triaxial configuration \citep{margoti2024determinaccao}.}
+Ring systems are generally expected to orbit along the equatorial plane of their central bodies; therefore, Quaoar and its rings are assumed to share the same pole orientation. We used this assumption to derive Quaoar's three-dimensional shape in this work.  
+
+For objects the size of Quaoar, it is expected that they presented an atmosphere at some point in their formation history \citep{Sicardy_2023}. Stellar occultation light curves have been used \st{to determine the current atmospheric limits for Quaoar} {\color{red}to determine the current 1$\sigma $ atmospheric limits for Quaoar}, which are: 21~nbar \citep{Ribas_2013}, 6~nbar \citep{arimatsu2019}, 85~nbar \citep{morgado2022}, and {\color{red}0.}2~nbar \citep{proudfoot2025}.
+
+Specifically, using the measured chords, we investigated the dimensions of Quaoar assuming it to be an oblate spheroid, assessed whether it could be in Maclaurin hydrostatic equilibrium, and compared our results with those obtained by \citet{Ribas_2013}. For the latter purpose, a rotation period is also necessary. \citet{Ortiz_2003} proposed two rotation periods for Quaoar: 8.8394~$\pm$~0.0002~hours if Quaoar's rotational light curve is single-peaked (implying an oblate shape), and 17.6788~$\pm$~0.0004~hours if it is double-peaked (indicating a triaxial shape). \citet{Kiss_2024} also proposed similar rotation periods: 8.8364~$\pm$~0.0031~hours for an oblate shape, and 17.6728~$\pm$~0.0062~hours for a triaxial shape. The main issue with adopting an oblate shape is that the entire amplitude of Quaoar's rotational light curve would then have to be explained solely by albedo variegation, which has amplitudes of 0.133~$\pm$~0.028~mag according to \citet{Ortiz_2003}, and 0.154~$\pm$~0.040~mag according to \citet{Kiss_2024}.
+
+This paper presents the results of the analysis of new stellar occultations by the large Trans-Neptunian Object (50000) Quaoar, registered between 2018 and 2025. Following this introduction, Section \ref{sec:Predictions and campaigns} details the predictions and observational campaigns that provided the data for this work. Section \ref{sec:Analysis} describes the analysis of the data, including the occultation light curves, the fitting of an oblate ellipsoid model to determine Quaoar's shape, and we establish a limit on Quaoar's atmosphere. %based on the Gemini Z' light curve. 
+Finally, in Section \ref{sec: Conclusion}, we present our conclusions, discussing the implications of our findings for Quaoar's density and its potential to be classified as a dwarf planet. The Appendix provides additional details regarding the stellar information (Appendix \ref{sec:Star informations}), observer information (Appendix \ref{sec:Observers informations}), figures of the light curves (Appendix \ref{sec:Light curves}) and new astrometric position for Quaoar (Appendix \ref{sec:New astrometric position}).
+
+\section{\textbf{Predictions and campaigns}}\label{sec:Predictions and campaigns}
+
+Predicting a stellar occultation requires the sky position of the occulting body over time (its ephemeris) and the occulted star’s apparent position (as seen by a given observer). Both should be known to within a few tens of milliarcseconds (\textit{mas}) \citep{Sicardy_2024}, on the order of the object’s own angular size in the sky (around 50~mas in the case of Quaoar), for having a precise prediction \citep{Ribas_2013}.
+
+In this work, we present 28 new stellar occultations by Quaoar that occurred between 2018 and 2025. These events were predicted within the Lucky-Star Collaboration\footnote{Lucky-Star Collaboration: \url{https://lesia.obspm.fr/lucky-star/team.php}}. The Lucky-Star Collaboration aims to provide reliable stellar occultation predictions to enhance our understanding of solar system objects. To achieve this, the ephemerides of a select list of TNOs, Centaurs, and Trojans are frequently updated using \textit{NIMA} integrator \citep{Desmars_2015} with astrometric data from recurring observations, obtained from our own observations and analysis \citep{Assafin2023b}; information is publicly available on the Lucky-Star website\footnote{Website: \url{https://lesia.obspm.fr/lucky-star/nima.php}}. Moreover, occultation events themselves produce astrometric positions with uncertainties on the order of fractions of \textit{mas}, which are also used to refine the ephemerides \citep{Rommel_2020}. All events analyzed in this work were predicted using stars from the GAIA DR2 and DR3 catalogs \citep{Gaia_2018, Gaia_2021}. Details on the occultation stars' information, along with their propagated positions to the event date, are shown in the Appendix \ref{sec:Star informations}, Table~\ref{tab:stars}. %The position of GAIA's star has uncertainties at the sub‑mas level, which has enabled a much larger number of occultation predictions; today, the dominant source of prediction error is the uncertainty in the object’s ephemeris \citep{Ribas_2019}.
+
+The occultation data were acquired using a wide range of telescopes, from those with large apertures, such as Gran~Telescopio~Canarias~(GTC,~10.4~m), the Gemini~North~(8.0 m), and the Southern~Astrophysical~Research~Telescope~(SOAR,~4.1~m), 
+%to apertures as small as 20–30 centimeters, being the vast majority from citizen scientists around the world 
+to apertures smaller than 60 centimeters. The majority of observations were carried out by small observatories and citizen scientists around the world (e.g., IOTA members\footnote{International Occultation Timing Association}).
+%apertures as small as 20–30 centimeters to professional telescopes with apertures as large as 10 meters. Observations here reported were observed with the Gran Telescópio Canarias (GTC, 10.4~m) \citep{Morgado_2023}, the Genini North (8.0 m), and the Southern Astrophysical Research Telescope (SOAR, 4.1~m).
+%, three at Pico dos Dias Observatory (OPD, 1.6~m), three with the Transiting Planets and Planetesimals Small Telescope (Tappist S, 0.6~m), and two with Trappist North (0.6~m). Moreover, **theless, the vast majority come from citizen scientists around the world (e.g., IOTA members\footnote{International Occultation Timing Association}), most of whom used telescopes with apertures between 10 and 50 centimeters. 
+In addition to the diverse range of telescopes, a wide array of instruments was also used, such as the HiPERCAM \citep{Dhillon_2021} at GTC and SPARC4 \citep{Bernardes_2025} at Observatório~Pico~dos~Dias~(OPD), which enabled simultaneous image acquisition in multiple channels, to CMOS and video detectors such as the QHY174M-GPS and Watec 910BD models, on mobile telescopes.
+
+%All stellar occultation events, with locations, telescope, and camera details, in which Quaoar's shadow was detected, are summarized in Table~\ref{tab:ev list}.  
+
+All stellar occultation events for which Quaoar's shadow was detected are summarized in Table~\ref{tab:ev list}. Details on the locations, telescope, camera, exposure time, and cycle are provided in the Appendix~\ref{sec:Observers informations}, Tables~\ref{tab:obs_data_pt1}~and~\ref{tab:obs_data_pt2}, with Table~\ref{tab:obs_data_pt1} specifically including the timing data for the positive occultation chords. A subset of events the events in Table~\ref{tab:ev list} overlapped with this work has been published previously, but those studies focused exclusively on Quaoar’s ring or Weywot detections rather than the primary body itself. 
+%The Appendix \ref{sec:Observers informations} presents the positive chords of this work in Table~\ref{tab:observacoes pos}, and negative chords, technical failure, or weather-related issues are included in Table~\ref{tab:observacoes neg}. 
+%Finaly, the plot of each new light curve is shown in Appendix \ref{sec:Light curves}, Figures~\ref{fig:2018,1019,2020,2022}~to~\ref{fig:2024,2025}.
+
+Since 2022, the Occultation Portal \citep{Kilic_2022} has been used to store the occultation data, including events by Quaoar. This has greatly streamlined the organization of observer information, data backups, distribution, and long-term studies like this work. Therefore, from 2022 on, the reports and data related to Quaoar occultations were collected using the Occultation Portal\footnote{Occultation Portal: \url{https://opop.obspm.fr/}}.
+%, as previously, only the campaign PI maintained the data on a personal computer, with backups made on institutional computers. 
+
+\begin{deluxetable}{lcc}
+\startlongtable
+\tablecaption{Summary of Stellar Occultation Events by Quaoar. The columns are as follows: Event (the date of the occultation); P: Positive (the number of positive chords detected), N: Negative (the number of negative chords), and O: Other (observations that did not yield conclusive data due to technical issues, poor weather, or inconclusive photometry); and reference. The symbols are used to indicate specific types of detections: an star ($\star$) represents a QR1 detection; two stars ($\star\star$) indicate QR1 and QR2 detections; a bullet point ($\bullet$) symbolizes a positive chord observed by a space telescope; a dagger ($\dagger$) marks the detection of both Quaoar and Weywot; and a double dagger $\ddagger$ marks the detection of a possible double star.\label{tab:ev list}}
+\tablewidth{0pt}
+\tablehead{
+\colhead{Event} & \colhead{P / N / O} & \colhead{Reference} 
+}
+\startdata
+2011-02-11                      & 2 / 0 / 0  & \makecell{\citet{Person_2011}\\This Work} \\
+2011-05-04                      & 6 / 9 / 1  & \citet{Ribas_2013} \\
+2012-02-17                      & 4 / 0 / 0  & \citet{Ribas_2013} \\
+2012-10-15                      & 1 / 0 / 3  & \citet{Ribas_2013} \\
+2013-07-09                      & 1 / 0 / 0  & \citet{Rommel_2020} \\
+2018-07-26                      & 4 / 0 / 0  & This Work \\
+2018-09-02$\star\ddagger$               & 1 / 0 / 0  & \makecell{\citet{Morgado_2023}\\This Work} \\
+2019-03-27                      & 1 / 0 / 0  & This Work  \\
+2019-04-28                      & 2 / 0 / 0  & This Work  \\
+2019-05-28                      & 4 / 0 / 10 & This Work  \\
+2019-06-05                      & 5 / 0 / 0  & \makecell{\citet{Morgado_2023}\\This Work} \\
+2019-06-28                      & 1 / 0 / 3  & \citet{Arimatsu_2019}  \\
+2019-08-04$\dagger$             & 1 / 0 / 0  & \makecell{\citet{Ribas_2025}\\This Work}  \\
+2019-09-26                      & 4 / 0 / 0  & This Work  \\
+2019-10-16                      & 3 / 0 / 0  & This Work  \\
+2020-06-11$\star \bullet$       & 1 / 1 / 0  & \citet{morgado2022}\\
+2020-06-16                      & 4 / 0 / 0  & This Work  \\
+2020-07-01                      & 1 / 1 / 0  & This Work  \\
+2022-06-24                      & 1 / 0 / 0  & This Work  \\
+2022-08-09$\star \star$         & 10/ 1 / 19 & \citet{Pereira_2023}  \\
+2023-05-13                      & 4 / 1 / 10 & This Work  \\
+2023-05-20$\star$               & 1 / 0 / 0  & This Work  \\
+2023-05-24$\star$               & 1 / 4 / 0  & This Work  \\
+2023-05-26$\dagger$             & 4 / 4 / 2  & \makecell{\citet{Ribas_2025}\\This Work}  \\
+2023-07-15                      & 7 / 0 / 13 & This Work  \\
+2023-08-01                      & 4 / 0 / 1  & This Work  \\
+2023-08-24                      & 5 / 0 / 5  & This Work  \\
+2024-04-10$\star \star$         & 5 / 0 / 3  & This Work  \\
+2024-05-29                      & 1 / 0 / 0  & This Work  \\
+2024-07-04$\star$               & 7 / 1 / 3  & This Work  \\
+2024-08-28$\star \star \bullet$ & 1 / 0 / 0  & \citet{proudfoot2025} \\
+2025-06-12$\star$               & 3 / 2 / 1  & This Work  \\
+2025-06-20                      & 6 / 0 / 7  & This Work  \\
+2025-07-04$\star$               & 1 / 1 / 4  & This Work  \\
+2025-08-28$\ddagger$            & 2 / 1 / 1  & This Work  \\
+2025-08-31                      & 2 / 0 / 1  & This Work  \\
+\hline
+  \enddata
+\end{deluxetable}
+
+\section{\textbf{Analysis}}\label{sec:Analysis}
+
+This section is dedicated to explaining the methodology utilized to analyze the data obtained from the stellar occultations. Specifically, Section \ref{sec:occs} details the procedures for obtaining the occultation light curves, Section \ref{sec:fit} covers the fitting of the oblate model, and Section \ref{sec:atm} describes our atmosphere fitting analysis.
+
+\subsection{Occultation light curves}\label{sec:occs}
+
+The variety file formats was as diverse as the variety of telescopes and cameras. The most common format was \texttt{FITS} \citep{Hanisch_2001}, although video sequences in formats such as \texttt{AVI}, \texttt{SER}\footnote{Documentation: \url{https://siril.readthedocs.io/en/latest/file-formats/SER.html}}, \texttt{AAV}\footnote{Documentation: \url{http://www.hristopavlov.net/OccuRec/AavFormat.html}}, \texttt{ADV} \citep{Pavlov_2020} and \texttt{H5}\footnote{Documentation: \url{https://support.hdfgroup.org/documentation/hdf5/latest/}} were also present. When images were supplied in a format other than \texttt{FITS}, they were first converted to \texttt{FITS} using custom Python software based on the \texttt{numpy} \citep{numpy_2020} and \texttt{astropy} \citep{Astropy_2022} libraries.
+
+When calibration images were provided, bias (or darks) and flats, the science images were calibrated accordingly. In some cases, additional calibration was necessary by dividing each pixel by the mean of its corresponding row or column. This step was required because cameras such as the Watec and QHY174M-GPS, and colour sensors, often exhibit line-by-line (or column-by-column) noise that varies from frame to frame, and normalizing each pixel by the average of its row (or column) effectively suppressed this systematic effect.
+
+For video files like \texttt{AVI}, acquired from analog cameras, images are recorded with a fixed minimum exposure time of 0.040~s, which corresponds to the exposure time of an individual extracted frame in Phase Alternating Line (PAL) mode. Consequently, the science images had to be stacked to achieve the actual exposure time, which is a multiple of this minimum value. In addition, video acquisitions are typically accompanied by timestamps written in the image, which requires extracting these timestamps for each frame. 
+
+Furthermore, cameras like the Watec and Raptor require specific time corrections \citep{Barry_2015}. For the Watec cameras, the corrections are indicated in publicly avaliable tables\footnote{Website: \url{http://www.dangl.at/ausruest/vid\_tim/vid\_tim1.htm\#wat\_910bd}}. The Raptor Merlin camera records, on its header, the computer time at 1.5 exposure intervals after the actual image's mid-acquisition time. All these corrections were already applied in the event instants shown in Table \ref{tab:obs_data_pt2}.
+
+{\color{red} The vast majority of the instruments used in the Quaoar observation campaigns were equipped with GPS antennas for time calibration. In the case of Raptor cameras, the acquisition start time is retrieved from the control computer and recorded in the FITS headers, while QHY cameras retrieve timing directly from an internal GPS. Observers who did not have access to GPS-based acquisition utilized the Network Time Protocol (NTP) most suitable for their observatory. Although this protocol is less reliable than a dedicated GPS antenna, such chords were allowed to undergo time shifts to align them with the GPS-timed chords. Since a regular shape for Quaoar is a physical prior, the alignment of these chords is a natural consequence of the modeling process. In our campaigns, only one observatory utilized neither a GPS antenna nor an NTP protocol. This specific chord, indicated in Table \ref{tab:obs_data_pt2}, exhibited a significant initial offset; therefore, a random offset was applied to center it with the remaining chords.}
+
+{\color{red}Combining occultation data from dozens of distinct observational setups naturally introduces non-trivial systematic timing uncertainties and cross-calibration issues. While internal random errors are derived directly from light curve pipeline fittings, the absolute time anchoring depends heavily on the synchronization method utilized, such as dedicated GPS, various NTP protocols, or internal computer clocks. To mitigate these potential cross-calibration offsets, chords backed by absolute GPS timing were used as anchors for each specific event. Chords obtained via less reliable protocols (e.g., NTP) or those presenting known systematic instrumentation delays were allowed to undergo time shifts. This alignment procedure is physically justified by adopting a regular shape for Quaoar as a physical prior for individual single-epoch projections. Consequently, while individual instrumentation combinations present systematic footprints, our cross-calibration framework absorbs these misaligned chords before feeding the dataset into the global shape optimization.}
+
+Differential aperture photometry of each dataset was primarily obtained with the Platform for Reduction of Astronomical Images Automatically \texttt{PRAIA} \citep{Assafin_2023}. For datasets requiring extra care due to issues like undersampling of the target star (i.e., SNR less than 1.5), we employed our custom Python code. This code automatically detects the field and uses a genetic algorithm to determine the optimal centroid and aperture for each star in the photometry, particularly for the occultation target. It is based on \texttt{numpy} and \texttt{astropy}, and also utilizes \texttt{astrometry.net}, \texttt{scikit-learn} \citep{Scikitlearn_2011}, and \texttt{deap} \citep{deap_2012}. 
+
+All photometric data for the positive chords obtained in this work are organized by year in the Appendix~\ref{sec:Light curves},~Figures~\ref{fig:2018,1019,2020,2022}~to~\ref{fig:2024,2025}. The occultation timings for each of these light curves were determined using our custom reduction pipeline based on the Python library \texttt{SORA} \citep{Gomes_2022}; the timings for each chord are listed in Table \ref{tab:obs_data_pt2}. Finally, the projection of the chords onto the plane of the sky was also performed with \texttt{SORA} using Quaoar ephemerides \texttt{NIMAv19}\footnote{The ephemeris is available at the following link: \url{https://lesia.obspm.fr/lucky-star/obj.php?p=1177}} and planetary ephemeris \texttt{DE442}, the chords are shown in Figure \ref{fig:oblato}.
+
+\subsection{Oblate fitting and uncertainty determination}\label{sec:fit}
+
+Considering the predicted diameter for Quaoar and its composition of rock and ice \citep{Ribas_2013}, it is reasonable to assume that it is in hydrostatic equilibrium, and the simplest equilibrium figure is that of an oblate spheroid \citep{Tancredi_2008}.
+
+Since 2011, Quaoar has been the target of 36 successful stellar occultations. %Ten of these events have already been published (\citet{Person_2011, Ribas_2013, Arimatsu_2019, Rommel_2020, morgado2022}, and \citet{Pereira_2023}), and their timings have been incorporated into our final dataset. 
+Using these occultations, we aimed to employ an oblate model to represent all the observed chords.
+
+The fitting of the oblate model to the observational data was performed through a bayesian statistical inference approach, using the Markov Chain Monte Carlo (MCMC) method. The goal was not only to find the best-fit set of parameters but also to map the posterior probability distribution to characterize the uncertainties and correlations among all the model's variables.
+
+The geometric model of the oblate ellipsoid has four global parameters: the equatorial semi-axes $a=b$, the rotational polar-axis $c$, and the orientation, described by the right ascension ($\alpha_Q$) and declination ($\delta_Q$) of its rotation axis. In addition, the model was fitted to the 36 data sets from the different occultations, requiring 70 additional parameters related to the projected center coordinates of the ellipsoid ($f_i$, $g_i$, for i=1,...,36). This resulted in a total of 76 parameters to be determined.
+
+The quality of the fit for each occultation set was quantified by a chi-squared ($\chi^2$) test. The final $\chi^2$ was obtained by summing the individual $\chi^2$ values from each occultation, according to the equation:
+\begin{equation}\label{eq:chi2}
+\chi^2 = \sum_{i=1}^{N} \frac{(r_i - r'_i)^2}{\sigma_i^2 + \sigma_{\text{model}}^2},    
+\end{equation}
+where $r_i$ is the radial distance of the $i$th observed chord extremity, $r'_i$ is the radial distance of the ellipsoid shadow limb, $\sigma_i$ is the observed radial uncertainty at each extremity, and $\sigma_{\text{model}}$ represents the uncertainty in our ellipsoidal model relative to Quaoar’s 3D shape (for example, due to topographic features \citep{Rommel_2025}). We iteratively estimated $\sigma_{\text{model}}$ as 2 km, ensuring that $\chi^2$ per degree of freedom remains close to 1.
+
+{\color{red}The uncertainties quoted for our final solutions, presented in Table \ref{tab:results}, provide a robust assessment of our model constrained to an oblate object. Combining 14 years of multi-epoch data across distinct geometries and variety of equipment requires accounting for localized topographic features or systemic discrepancies, especially in the chord timings, which are critical to shape determination. This population of possible true variations is encapsulated in our framework via the introduction of the $\sigma_{model} = 2\text{ km}$ parameter in Equation \ref{eq:chi2}. Rather than enforcing an uncalibrated weight on high-dispersion or over-precise chords, this baseline systematic error acts as an absolute uncertainty floor applied in the direction of every single chord extremity. The physical magnitude of this floor ($2\text{ km}$) was systematically cross-evaluated against expected global topography bounds derived from \citet{Johnson_1973} using the results from \citet{Ribas_2013}. By ensuring our final MCMC joint probability exploration yields a minimum $\chi^2_{pdf} = 0.998$ close to unity, the calculated marginal distributions inherently incorporate both the statistical observational noise and the underlying systematic profile dispersion, providing representative true uncertainty values for the oblate model.}
+
+For the analysis, we first assumed that Quaoar’s pole orientation is aligned with that of its rings ($\alpha_Q = \alpha_{QR} = 259.82 \pm 0.23^{\circ}$ and $\delta_Q = \delta_{QR} = 53.45 \pm 0.30^{\circ}$ \cite{Pereira_2023}), which helped constrain the range of possible solutions. By modeling the object as an oblate spheroid with no pole precession, we ensure the pole's orientation remains constant. The only variation in the projection of its limb, therefore, is caused by the changing aspect angle, which is unrelated to the object's rotational phase. This allows us to disregard the object's rotation period and initial phase.
+%, removing two variables from the model. 
+
+To optimize the fitting process and deal with the dependent nature of the local parameters ($f_i$, $g_i$), a profile likelihood analysis method was employed. For each set of global parameters ($a$, $c$, $\alpha_{QR}$ and $\delta_{QR}$) sampled by the MCMC, the optimal values of the projected centers ($f_i$, $g_i$) were determined by a minimization for each of the 36 dates. This procedure ensures that the $\chi^2$ evaluation for each point in the global parameter space represents the best possible fit, incorporating the uncertainties of the local parameters into the uncertainty analysis of the global parameters.
+
+The MCMC algorithm was used to explore the 76-dimensional space and generate a long chain of samples (points), whose density is proportional to the posterior probability function.
+
+The uncertainties for the parameters were obtained from this posterior probability distribution. The marginal probability distributions for each parameter were constructed from histograms of the sample chain. The best-fit value for each variable was considered the median of its respective distribution, and the 1$\sigma$ uncertainties (68.3\% confidence interval) were determined by the 16th and 84th percentiles of the distribution. 
+
+The correlations among the parameters and the shape of the marginal and joint probability distributions can be visualized in the corner plot, figure \ref{fig:corner plot}, which displays all the histograms and two-dimensional projections of the posterior probability distribution.
+
+This resulted the semi-axis and pole-position, with the respective uncertainties, which best represent the 36 observed events, being: $a=b=566.1^{+2.5}_{-2.2}$~km, $c=511.2^{+3.6}_{-3.7}$~km, \st{$\alpha_{Q} = 257.7^{+0.2}_{-0.2}$~${^{\circ}}$} {\color{red} $\alpha_{Q} = 259.7^{+0.2}_{-0.2}$~${^{\circ}}$} and $\delta_{Q} = 53.4^{+0.2}_{-0.2}$~${^{\circ}}$. The best fit ($\chi^2_{min}$) was used to present the model along with the detected chords in Figure \ref{fig:oblato}. 
+
+\st{Therefore, using the ($f_i$, $g_i$) values derived from each occultation, we were able to determine Quaoar's astrometric position by calculating the difference between the occultation center and the ephemeris center ($f_i=0$, $g_i=0$). This difference provides the offset correction, which is then applied to the star's known position. The resulting astrometric positions were corrected for Solar, Jupiter and Saturn gravitational deflection and are presented in Appendix C, Table 4}
+
+{\color{red}The remaining fitted parameters correspond to the projected center of the ellipsoidal model on the tangent plane associated with each occultation event. Since the origin of each tangent plane is defined by the ephemeris position of Quaoar, the fitted center provides the offset relative to the ephemeris at the corresponding occultation epoch. This offset was further corrected for gravitational light deflection due to the Sun, Jupiter, and Saturn, treating the correction as a rigid translation of the fitted occultation geometry. The resulting offset was then applied to the ephemeris position of Quaoar, obtaining the astrometric positions, presented in Appendix \ref{sec:New astrometric position}, Table \ref{tab:astrometric position}}
+
+It was observed that, on certain dates, the data did not constrain the model, resulting in an individual $\chi^2$ close to zero. In these cases, the MCMC algorithm sampled the center parameters ($f_i$, $g_i$) uniformly, indicating that the data were not sensitive to them. The conclusion is that their values are consistent with the prior range used in the simulation. 
+
+{\color{red}The ability of an individual event to constrain the global shape model depends on its chord coverage and the resulting balance in degrees of freedom. For each event, adjusting the center coordinates introduces two local free parameters ($f_i, g_i$), meaning that a successful constraint requires the observational geometric inputs to outweigh these added variables.} 
+
+{\color{red}Multi-chord events with limited or asymmetric distribution may fail to restrict the model. Conversely, some few-chord events can provide significant constraints. For instance, the two-chord event of 2019-10-16, which consisted of a central chord and a northern chord, effectively restricted the global solution because its four limb points easily countered the two local center variables.} 
+
+{\color{red}For single-chord events, providing a constraint is generally more challenging since the two extremity points match the two local degrees of freedom. However, central single chords can constrain the model if their measured lengths exceed the projected semi-minor axis $b^{\prime}$, establishing a strict minimum size for the body. This is the case for the single-chord events of 2013-07-09, 2018-09-02, 2019-06-28, and 2019-08-04. On the other hand, single chords crossing far to the north or south of the body do not impose this size boundary; the center optimization can freely shift them, driving their individual $\chi^2$ close to zero without bounding the global parameters (e.g., the events of 2019-03-27, 2020-06-16, 2020-07-01, 2023-05-20, and 2023-05-24).} 
+
+{\color{red}A unique case is the single-chord event of 2020-06-11. Although the positive chord is short, it is closely bounded by a negative chord. If Quaoar's limb were larger than a specific threshold, it would intersect the negative chord's path, invalidating the model. Therefore, the combination of this tight negative constraint makes the 2020-06-11 event highly effective in bounding the shape parameters.}
+
+Using only the events that constrain the model, we are left with a total of 23 occultations {\color{red}(2011-05-04, 2013-07-09, 2018-07-26, 2018-09-02, 2019-04-28, 2019-05-28, 2019-06-05, 2019-06-28, 2019-08-04, 2019-09-26, 2019-10-16, 2020-06-11, 2022-06-24, 2022-08-09, 2023-05-13, 2023-05-26, 2023-07-15, 2023-08-24, 2024-04-10, 2024-07-04, 2024-08-28, 2025-06-12, 2025-06-20)}, totalizing 90 chords, which means 180 points on Quaoar's limb. Our minimum $\chi^2$, considering a sigma model of 2~km, was 179.6 for our MCMC fit. Therefore, the minimum $\chi^2$ per degree of freedom for this fit was 0.998.
+
+    \begin{figure}[htb!]
+    \centering
+    \includegraphics{corner_plot.pdf}
+    \caption{Corner plot showing the posterior probability distributions and correlations for the oblate ellipsoid model parameters. The samples used to generate this plot were obtained from an MCMC simulation and filtered to a $\chi^2$ below $\chi^2_{min}+100$. The histograms on the diagonal show the marginal probability distributions for each parameter. The off-diagonal plots show the joint probability distributions for each pair of parameters, revealing their correlations, and the level curves show the 1-$\sigma$ and 3-$\sigma$ regions. The fit is based on all the occultations.}
+    \label{fig:corner plot}
+\end{figure}
+
+
+\begin{figure*}[htb!]
+    \centering
+    \includegraphics{oblato.pdf}
+    \caption{Best fit of the oblate ellipsoidal model: $a = b = 566.1$~km, $c=511.2$~km, \st{$\alpha_{Q} = 257.7$~h} {\color{red}$\alpha_{Q} = 259.7$~h} and $\delta_{Q} = 53.4$${^{\circ}}$. This model does not account for the rotation period or initial phase. The blue lines are the observed positive chords with their associated uncertainties, shown as red segments. The green dashed lines are the negative chords used to constrain the model. The 2025-08-28 occultation shows duplicated frames due to a dual detection of Quaoar, suggesting a possible duplicity in the target star. The fit where the star was too far from zero ephemeris was excluded from both the ellipsoid fitting and the determination of Quaoar's astrometric position.}
+    \label{fig:oblato}
+\end{figure*}
+
+\subsection{Atmosphere}\label{sec:atm}
+
+We use the occultation light curves obtained during the August 9, 2022 occultation at Gemini North (z' band), which is our curve with the lowest dispersion and highest spatial resolution, to derive an upper limit for a global atmosphere around Quaoar. Using a direct ray tracing code, we generate synthetic light curves, following the protocol presented in \cite{dias2015}. We assume a CH$_4$ atmosphere and we use the same thermal profile $T(r)$ as \cite{Ribas_2013}, where $r$ is the distance to Quaoar's center. The $T(r)$ profile starts with a surface temperature of $T(r_{\rm surf})=42$~K and a thermal gradient of  $dT/dz(r_{\rm surf})=5.7$~K~km$^{-1}$, which ramps up to an isothermal branch at 102~K at an altitude of about $z=10$~km, see \cite{morgado2022}. We fit synthetic light curves with various surface pressure $p_{\rm surf}$ to derive a $\chi^2(p_{\rm surf})$ function. 
+
+We have applied this procedure to the three data sets obtained at Gemini (r' and z' bands) and at CFHT (Ks band). Concerning Gemini, the light curve obtained in the z' band has about twice the SNR obtained in the r' band. As a consequence, the latter does not bring significant improvement when compared to the z' band. On the other hand, the CFHT light curve has an SNR comparable to that of the Gemini z' band. However, diffraction effects limit the detection of an atmosphere in the immediate vicinity of the surface. Fresnel fringes are present over a typical distance of a few times $\lambda_{\rm F}= \sqrt{\lambda \Delta/2}$, where $\lambda$ is the wavelength of observation, $\Delta=42.0$~AU is the Quaoar geocentric distance in August 2022, and  $\lambda_{\rm F}$ is the Fresnel scale. For the r', z' and Ks bands (0.620, 0.947, 2.15 $\mu$m, respectively), we have $\lambda_{\rm F}=1.4, 1.7$ and 2.6~km, respectively.
+
+\begin{figure*}
+\centerline{%
+\includegraphics[totalheight=70mm, trim=0 4.5cm 0 4.5cm, clip]{fig_fit_gemini_z-2.pdf}
+}%
+\caption{%
+\textit{Left panel}: the immersion (red) and emersion (blue) data points obtained at the the Gemini telescope (z' band) are plotted against their perpendicular distance to the local edge, $r-r_{\rm edge}$, where $r$ is the radial distance to Quaoar's center, known with a precision of 5.1~km, projected in the sky plane and $r_{\rm edge}$ is the fitted values of each edge radius. 
+%
+The green curve is the best-fitting Fresnel diffraction pattern accounting for the wavelength ($\lambda=0.947$~$\mu$m), bandwidth ($\Delta \lambda=0.236$~$\mu$m), stellar diameter (1.33~km), and finite integration time (1.5~km when projected in the sky plane). Although the diffraction model basically captures the presence of the main Fresnel fringe, some disagreement occurs \st{further out}, possibly due to unaccounted properties of the stellar disk profile or local topographic features. \st{This limits in practice the use of the data points within 5~km from the edge} {\color{red}This means that in practice the data points within 5 km from the edge are not used in the fit. Also, the ray tracing program that generates the synthetic curves assumes purely geometric optics, i.e. ignores diffraction effects. The black curve is a synthetic light curve accounting for a CH$_4$ atmosphere with surface pressure $p_{\rm surf} = 0.65$~nbar, our 3$\sigma$ upper limit for such atmosphere. \textit{Right panel}: An enlarged version of the left panel, where the dotted line is a synthetic light curve for a CH$_4$ atmosphere with surface pressure $p_{\rm surf} = 0.15$~nbar, our 1$\sigma$ upper limit for an atmosphere. The crosses indicate the points of the model that are used to calculate the $\chi^2$ value of the fits.}
+%
+\st{\textit{Right panel}:
+An enlarged version of the left panel. The black curve is an illustrative example of synthetic accounting for a CH$_4$ atmosphere with surface pressure $p_{\rm surf}=1$~nbar. It serves to illustrate the region where a nanobar-atmosphere can be detected. The crosses indicate the points of the  model that are used to calculate the $\chi^2$ value of the fits. The analysis of the $\chi^2(p_{\rm surf})$ function is used to derive upper limits of 1.5~nbar and 6.5~nbar for a CH$_4$ Quaoar's atmosphere}}
+\label{fig_fit_gemini_z}
+\end{figure*}
+
+Atmospheres with sub-nanobar surface pressure have detectable effects on the light curve below altitudes of $\sim$10 km (Fig.~\ref{fig_fit_gemini_z}). Thus, diffraction competes with atmospheric effects in this region. In principle, it is possible to disentangle the effects of diffraction and an atmosphere \citep{French1976,sicardy2025}. In practice, however, we found that small changes in the modeling of the stellar disk luminosity profile or of possible local topographic features prevent the derivation of a Fresnel fringe pattern that is accurate enough to be disentangled from the small effects caused by a sub-nanobar atmosphere.
+
+The CFHT light curve was obtained in the Ks band (2.15~$\mu$m), yielding the largest value of $\lambda_{\rm F}$ among the three light curves considered in this work. Consequently, most of the useful part of the CFHT light curve is dominated by diffraction effects and cannot be used for constraining the presence of an atmosphere. Consequently, only the Gemini z' light curve is used in this work to derive an atmospheric upper limit. 
+
+The Fig.~\ref{fig_fit_gemini_z} presents our results. The immersion and emersion data points have been compared with models using various surface pressures. We found that the minimum value $\chi^2_{\rm min}$ of $\chi^2$ is obtained for $p_{\rm surf}=0$~nbar, meaning that no atmosphere is detected. Applying the $\chi^2_{\rm min}+1$ and $\chi^2_{\rm min}+9$ criteria, we obtain upper limits of $p_{\rm surf}=\text{\st{1.5}}\text{{\color{red}0.15}}$~nbar (1$\sigma$) and  $p_{\rm surf}=\text{\st{6.5}{\color{red}0.65}}$~nbar (3$\sigma$).
+%
+This result improves the 1$\sigma$ upper limits obtained from other stellar occultations by Quaoar. 
+
+{\color{red}The same exercise assuming a CO atmosphere provides upper limits of $p_{\rm surf} = 0.2$~nbar (1$\sigma$) and $p_{\rm surf} = 0.85$~nbar (3$\sigma$). Assuming a N$_2$, we obtain respective upper limits of $p_{\rm surf} = 0.2$~nbar and $p_{\rm surf} = 0.95$~nbar.}
+%21~nbar \citep{Ribas_2013},
+%6~nbar  \citep{arimatsu2019},
+%85~nbar \citep{morgado2022} and
+%2~nbar \citep{proudfoot2025}.
+
+\section{\textbf{Conclusions}}\label{sec: Conclusion}
+
+We present here a comprehensive analysis of 14 years of observations of stellar occultations by the large TNO (50000) Quaoar, obtained on 36 different occultation campaigns, which resulted in 107 chords. We implemented a method, using Markov Chain Monte Carlo (MCMC), to fit 76 parameters, assuming an oblate spheroid that shares its rotational pole with its rings, and all parameters obtained for Quaoar using this model are summarized in Table \ref{tab:results}.
+
+\begin{table}[h!]
+    \caption{Summary results. The J2 and J4 were obtained using \citep{Rossi_1999} equations. {\color{red}All the values in this table are in 1-$\sigma$ confidence level.}}
+    \centering
+    \begin{tabular}{lc}
+        \hline \hline
+        Variable & Result\\
+        \hline
+        Equatorial semi-axis (a=b)     & $566.1^{+2.5}_{-2.2}$~km           \\
+        Polar semi-axis (c)            & $511.2^{+3.6}_{-3.7}$~km           \\
+        Polar oblateness               & $0.097 \pm 0.011$                  \\
+        J2                             & \ $0.03960 \pm 0.00048$   \\
+        J4                             & -$0.00222  \pm 0.00005$    \\
+        D$_{\text{e}}$ volumetric      & 1,094.4~$\pm$~4.6~km               \\
+        D$_{\text{e}}$ area            & 1,095.4~$\pm$~4.6~km               \\
+        Density                        & 1.760~$\pm$~0.109~g/cm$^3$         \\
+        Density Maclaurin              & 1.859~$\pm$~0.200~g/cm$^3$         \\
+        Pole orientation ($\alpha_Q$)  & \st{257.7 ± 0.2}${^{\circ}}$ {\color{red}$259.7  \pm 0.2 {^{\circ}}$}        \\
+        Pole orientation ($\delta_Q$)  & $53.4   \pm 0.2 {^{\circ}}$        \\
+        Pole orientation ($\lambda_Q$) & \st{239.4 ± 0.2}${^{\circ}}${\color{red}$244.0  \pm 0.7 {^{\circ}}$}        \\
+        Pole orientation ($\beta_Q$)   & $75.5   \pm 0.2 {^{\circ}}$        \\
+        Geometric albedo               & 0.125~$\pm$~0.038                   \\
+        {\color{red} CH$_4$} upper limit $p_{\rm surf}$                &  \st{1.5} {\color{red}0.15}~nbar                \\
+        {\color{red}CO upper limit $p_{\rm surf}$}                   &  {\color{red}0.20~nbar}                \\
+        {\color{red}N$_2$ upper limit $p_{\rm surf}$}                &  {\color{red}0.20~nbar}                \\
+        \hline
+    \end{tabular}
+    \label{tab:results}
+\end{table}
+
+The oblate model we obtained has equatorial semi-axes of $566.1^{+2.5}_{-2.2}$~km, polar semi-axis of $511.2^{+3.6}_{-3.7}$~km, polar oblateness of $0.097 \pm 0.011$
+%, and pole orientation of $\alpha_p = 17.32^{+0.01}_{-0.01}$~h and $\delta_p = 53.4^{+0.2}_{-0.2}$~${^{\circ}}$ 
+that produces an equivalent surface diameter of 1,095.4~$\pm$~4.6~km and an equivalent volumetric diameter of 1,094.4~$\pm$~4.6~km. This can be compared to previous values reported by \citet{Ribas_2013} of 1,110~$\pm$~5~km in equivalent volumetric diameter and $0.090^{+0.027}_{-0.018}$ in oblateness. Using the obtained volume and the mass from \citet{Ribas_2025}, we derive a density of 1.760~$\pm$~0.109~g/cm$^3$. Alternatively, using the rotation period determined by \citet{Ortiz_2003}, the density calculated for a body in Maclaurin hydrostatic equilibrium with the here obtained dimensions is 1.859~$\pm$~0.200~g/cm$^3$. For more details on the Maclaurin density calculations, see \citet{Ribas_2013}, \citet{Ortiz_2012}, or \citet{Rommel_2025}. The density proposed by \citet{Ribas_2013} was 1.99~$\pm$~0.46~g/cm$^3$, still consistent with the density found in our study, but based on old\st{, and thus worse,} value for the system mass: {\color{red}1.65~$\pm$~0.16~$\times$10$^{21}$~kg. \citet{Vachier_2012}}.
+
+We note that the density obtained from mass and volume and the one from the Maclaurin equilibrium figure overlap within uncertainties. This suggests that Quaoar may indeed be in hydrostatic equilibrium, thus strengthening the case for its classification as a dwarf planet. 
+
+Quaoar has an oblate shape and is in Maclaurin hydrostatic equilibrium implies a single-peaked rotation period of 8.8394~$\pm$~0.0002 hours. Consequently, the entire amplitude of the rotational light curve must be attributed solely to albedo variegation. Furthermore, this model places the QR1 ring closer to the 1/6 spin-orbit resonance instead of the 1/3 and QR2 at 5/14 instead 5/7. These characteristics weaken the assumption that Quaoar is oblate and in hydrostatic equilibrium. This data set can also be used to explore a putative triaxial shape. Considering that the rotation light curve amplitude is caused by its shape or a combination of albedo variegation and shape, to account for the double peak solution and the 17.6788h rotation period.
+
+%In a follow-up study, we will use this dataset, along with a re-analysis of the \cite{Ortiz_2003} rotational light curve and data from surveys like Gaia DR3 \citep{Gaia_2021} to constrain Quaoar's triaxial shape.
+
+A value for Quaoar's absolute magnitude, $H_V=2.79\pm0.35$, was derived by \cite{Kiss_2024}, eliminating the contributions from Weywot and the rings and using 2003 data originally published by \cite{Rabinowitz_2007}. 
+%An absolute magnitude of $H_V = 2.79 \pm 0.35$, eliminating Weywot's and the rings' contributions, was derived by \cite{Kiss_2024}, using 2003 data published by \cite{Rabinowitz_2007}. 
+To derive Quaoar's geometric albedo, we used the model's projected semi-axis a'= 566.3~$\pm$~3.1~km and b'= 518.8~$\pm$~4.2~km at the epoch of the absolute magnitude observation. 
+With that, we obtain a geometric albedo of 0.125~$\pm$~0.038 using the equation in \cite{Ribas_2013}. This result shows a small discrepancy when compared to the geometric albedo of 0.109~$\pm$~0.007 proposed by \cite{Ribas_2013}, when no projection and higher absolute magnitude values were used.
+
+Quaoar was one of the objects that potentially retained sufficient volatiles to sustain a global atmosphere \cite{Young_2022}. \st{Therefore, the possible absence of an atmosphere in Quaoar’s system, smaller than 1.5~nbar} {\color{red}Therefore, the possible absence of a CH$_4$ atmosphere in Quaoar’s system, smaller than 0.15~nbar}, aids in constraining the mechanisms responsible for maintaining volatiles in the outer solar system. {\color{red} We also duplicated our ray-tracing analysis for putative $N_2$ and $CO$ atmospheres. The derived $1\sigma$ upper limits for these gases (both equal to 0.2) are higher than those for $CH_4$. Considering these limits alongside the high volatility of these species, we conclude that the presence of global $N_2$ or $CO$ atmospheres around Quaoar is highly improbable.}
+
+
+Finally, although the data set is fully explained by the oblate model presented here, we want to mention that other models, like a triaxial \st{spheroid} {\color{red}ellipsoid}, may also be compatible. Therefore, Quaoar's definitive tridimensional shape remains to be defined.
+
+\section*{Acknowledgments}
+%\begin{acknowledgments}
+%\textit{Acknowledgements:}
+This work is based on observations collected by a large network of institutions and individual observers whose collaboration and support were essential. We are grateful for the efforts in data acquisition, campaigns, and analysis. This work would not have been possible without the support of this community. We dedicate this work to Tony George, deceased.
+The following observers have also contributed to data acquisition used in this work: 
+A. Aia, 
+M. Bachini, T. Bridges, P. Barroy, A. Barry, K. L. Bath, Z. Bora, G. Brabant, D. Briggs, 
+S. Calavia, E. Campbell, G. Canaud, M. Conjat, M. Craciun, 
+P. Delincak, I. Dinev, J. Dostal, S. Dostal, C. Drebber, E. Ducrot, 
+B. Emptage, R. Evans, 
+K. Hill, G. Holtkamp, R. Horvat, G. Hudson,  
+E. Karampotsiou, P. Kilmartin, A. Klotz, M. Korec, P. Krabbendam, 
+E. Lacruz, B. Lambert, B. Loader, J. Loucks, 
+T. Mollier, 
+E. Ogiza, J. Oliveira, A. Olsen, 
+R. Paine, B. Paton, I. Pérez-Garcia, J. Polák, J. Pollak, S. Pyrzas,
+C. Ratinaud, A. Ribera, S. Robinson, M. Rottenborn, L. Rousselot, 
+M. Serrau, M. Serau, H. Simon, M. F. Skrutskie, P. Sogorb, 
+J. Talbot, J. P. Tengk, S. Todd, D. Tomko,  
+M. Unwin, 
+D. Vernet, J. M. Vienney, 
+W. Witte, 
+and S. Yusuf.
+We gratefully acknowledge financial support from the following institutions and grants: This study was financed in part by the \textbf{Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES)} – Finance Code 001, and the \textbf{National Institute of Science and Technology of the e-Universe project (INCT do e-Universo)}, CNPq grant 465376/2014-2. FBR acknowledges \textbf{CNPq grant 316604/2023-2} and the financial support of the NAPI “Fenômenos Extremos do Universo” of \textbf{Fundação Araucária}. R. V-M thanks grant \textbf{CNPq 307368/2021-1}. MA acknowledges \textbf{CNPq 427700/2018-3, 310683/2017-3, and 473002/2013-2}, and \textbf{FAPERJ E-26/210.705/2024}. JIBC acknowledges \textbf{CNPq grants 305917/2019-6 and 306691/2022-1}, and \textbf{FAPERJ 201.681/2019}. T.F.L.L. Pinheiro acknowledges support from \textbf{CNPq - Proc.313994/2025-0}. CLP thanks the \textbf{FAPERJ/DSC-10 E-26/204.141/2022, FAPERJ/PDR-10 E-26/200.107/2025, and FAPERJ 200.108/2025}. GR acknowledges \textbf{FAPESP 2024/20150-1}. ARGJ thanks \textbf{FAPEMIG grant APQ-02987-24}. BEM thanks \textbf{CAPES Grant 23079.212658/2024-30}. {\color{blue}BS acknowledges support by the French ANR project Roche, number ANR-23-CE49-0012. ER  would like to thanks to Fundação de Amparo à Pesquisa do Estado do Rio de Janeiro (FAPERJ) for their support through a fellowship (E-26/204.602/2021). The authors are grateful to the IMPACTON team, in special to R. Souza, A. Santiago and A. Santos for the technical support in the observations at the Observatório Astronômico do Sertão de Itaparica (OASI). BEM thanks CAPES grant 23079.212658/2024-30, CNPq/Universal grant 408543/2025-6 and FAPERJ grant E-26/204.205/2025.}. Support was also provided by the \textbf{Fundação de Amparo à Pesquisa e Inovação do Espírito Santo (FAPES)}, No. 2021-X4ZNX. Further support from \textbf{CNPq} (project 307400/2025-5), the \textbf{State Secretariat of Science, Technology, and Higher Education of Paraná (SETI–Fundo Paraná, grant 031/2024)} is acknowledged.
+We acknowledge funding from the \textbf{European Research Council (ERC)} under the European Community's H2020 (2014-2020/ERC Grant Agreement no. 669416, “LUCKY STAR”), the \textbf{ERC AdG SUBSTELLAR} (GA 101054354), and ERC grant agreement n$^\circ$ 803193/BEBOP. \textbf{HiPERCAM was funded by the European Research Council under the European Union’s Seventh Framework Programme (FP/2007-2013) under ERC-2013-ADG Grant Agreement no. 340040 (HiPERCAM), with additional funding for operations and enhancements provided by the UK Science and Technology Facilities Council (STFC)}. J.L.O., Y.K., P.S.-S., N.M., M.V.-L., J.M.G.L and R.D. acknowledge financial support from the Severo Ochoa grant \textbf{CEX2021-001131-S} (MCIN/AEI/10.13039/501100011033) and Spanish projects \textbf{PID2020-112789GB-I00} (AEI) and \textbf{Proyecto de Excelencia de la Junta de Andalucía PY20-01309}. P.S.-S. and Y.K. acknowledge financial support from the Spanish I+D+i project \textbf{PID2022-139555NB-I00}. T.S-R. acknowledges funding from \textbf{PID2021-125883NB-C21}. Further Spanish support includes grants \textbf{PID2021-122842OB-C21} and \textbf{CEX2019-000918-M}. J. M. Gómez-Limón acknowledges funding from the university training programme \textbf{FPU2022/00492}.
+Operation of the \textbf{University of Haifa's H80 (800.0) telescope at the Wise Observatory} is partly supported by ISF grant 3200/20. Observations were also collected at the Wise Observatory with the C28 (711.0) Jay Baum Rich telescope. This article includes observations made in the \textbf{Two-meter Twin Telescope (TTT)} at the Teide Observatory of the \textbf{IAC}, operated by Light Bridges, and supported by Indefeasible Computer Rights (ICR) through PEI "PLANETIX25." The photometric observations from the \textbf{University of Athens Observatory (UOAO)} utilized robotic instruments \citep{Gazeas2016}. \textbf{IST40}, one of the observational facilities of the Istanbul University Observatory, was funded by the Scientific Research Projects Coordination Unit of Istanbul University (BAP-3685 and FBG-2017-23943). We also wish to thank the \textbf{Adıyaman University Astrophysics Application and Research Center (Türkiye)} for their support and collaboration. The \textbf{Joan Oró Telescope (TJO)} at the Montsec Observatory (OdM) is acknowledged, as are observations made with the \textbf{Tx40 telescope at the Observatorio Astrofísico de Javalambre (OAJ)}. Partially based on observations collected at the \textbf{La Silla European Southern Observatory}. The 1.2-m Kryoneri telescope is operated by the Institute for Astronomy, Astrophysics, Space Applications and Remote Sensing of the National Observatory of Athens.
+Individual acknowledgments include: Funding for KB was provided by the European Union \textbf{ERC AdG SUBSTELLAR, GA 101054354)},\textbf{E. S. thanks the Adiyaman University Astrophysics Application and Research Center for their support in the acquisition of data with the ADYU60 telescope.} Work of KH supported by the project \textbf{RVO:67985815}. R.S. acknowledges funding from the \textbf{K-138962 grant} (NKFIH, Hungary). A. Takey and E.G. Elhosseiny acknowledge financial support from the \textbf{Egyptian Science, Technology \& Innovation Funding Authority (STDF)} under grant number 48102. A. Liakos acknowledges financial support by the \textbf{European Space Agency} under the NELIOTA program. The contributions of R. Scott Fisher were funded by the \textbf{Heising-Simons Foundation through grant 2023-4845}. D.I. acknowledges funding by the \textbf{University of Belgrade - Faculty of Mathematics} through grant from the \textbf{Ministry of Science, Technological Development and Innovation of the Republic of Serbia} (contract No. \textbf{451-03-136/2025-03/200104}). O.V. acknowledges support by the \textbf{Astronomical station Vidojevica}, funding from the \textbf{Ministry of Science, Technological Development and Innovation of the Republic of Serbia} (contract No. \textbf{451-03-136/2025-03/200002}), by the \textbf{EC} through project \textbf{BELISSIMA} (call \textbf{FP7-REGPOT-2010-5}, No. \textbf{265772}), and \textbf{Chinese Academy of Sciences (CAS) President's International Fellowship Initiative (PIFI)} (grant No. \textbf{2024VMB0006}). Q.C.T. and S.R. wish to thank \textbf{Roy Kilgard} for his assistance at the 24-inch telescope at Van Vleck Observatory. We thank the \textbf{Friends of MIRA} for their support.
+This publication uses data products from the observational networks and research programs.
+This publication uses data products from the \textbf{ESO La Silla Observatory}. We gratefully acknowledge support from the \textbf{SPECULOOS} network and the \textbf{TRAPPIST} project \citep{Jehin_2011}. The \textbf{TRAPPIST} project is funded by the \textbf{Belgian F.R.S.-FNRS} under grant \textbf{PDR T.0120.21}. \textbf{E.J.} and \textbf{M.G.} are directors of research at the \textbf{FNRS}.
+The ULiege's contribution to SPECULOOS has received funding from the \textbf{European Research Council (ERC)} under the European Union's Seventh Framework Programme (FP/2007-2013) (grant Agreement n$^\circ$ 336480/SPECULOOS), from the \textbf{Balzan Prize and Francqui Foundations}, from the \textbf{Belgian Scientific Research Foundation (F.R.S.-FNRS; grant n$^\circ$ T.0109.20)}, from the University of Liege, and from the \textbf{ARC grant} financed by the Wallonia-Brussels Federation. J.d.W. and MIT gratefully acknowledge financial support from the \textbf{Heising-Simons Foundation}, Dr. and Mrs. Colin Masson and Dr. Peter A. Gilman for \textbf{Artemis} (the first telescope of the SPECULOOS-North Observatory situated in Tenerife, Spain). M.G. is F.R.S-FNRS Research Director. E.J. and M.G. are Directors of Research at the Belgian F.R.S.-FNRS.
+SPECULOOS and related projects are further supported by the \textbf{Swiss National Science Foundation} (PP00P2-163967, PP00P2-190080 and the \textbf{National Centre for Competence in Research PlanetS}). Support was also received from the \textbf{Simons Foundation (PI Queloz, grant number 327127)}, and the \textbf{European Research Council (ERC)} under the European Union's Horizon 2020 research and innovation programme (grant agreement n$^\circ$ 803193/BEBOP), from the \textbf{MERAC foundation}, and from the \textbf{Science and Technology Facilities Council (STFC; grant n$^\circ$ ST/S00193X/1)}.
+
+%\end{acknowledgments}
+
+
+
+\appendix
+
+\section{\textbf{Star information}}\label{sec:Star informations}
+
+This appendix provides detailed astrometric and photometric information for the stellar sources used in the analysis of the Quaoar occultations. Table \ref{tab:stars} lists the parameters for each candidate star involved in a successful occultation event. These parameters include the star's coordinates and magnitude from the Gaia DR3 catalog, the estimated stellar angular diameter, and the predicted event velocity relevant to the occultation geometry.
+
+
+\begin{longtable*}{ccccccc}
+\caption{Stellar occultation candidates. The columns are: Event (date of the occultation), Designation (GaiaDR3 Source ID), R.A. (ICRS star Right Ascension at epoch), Decl. (ICRS star Declination at epoch), G (star's magnitude in the Gaia G-band), star angular diameter for a main sequence star caulculated using \cite{vanbelle_1999} equations and predicted event velocity.\label{tab:stars}} \\
+\hline
+\multicolumn{1}{l}{\textbf{Event}} &
+\multicolumn{1}{l}{\textbf{Designation}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{R.A. \\ h m s $\pm$ mas}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{Decl. \\ d m s $\pm$ mas}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{G \\ mag}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{star d. \\ mas}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{ev. vel. \\ km/s}}} \\ 
+\hline
+\endfirsthead
+\multicolumn{7}{c}{\tablename\ \thetable{} -- Continuation} \\
+\hline
+\multicolumn{1}{l}{\textbf{Event}} &
+\multicolumn{1}{l}{\textbf{Designation}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{R.A. \\ h m s $\pm$ mas}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{Decl. \\ d m s $\pm$ mas}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{G \\ mag}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{star d. \\ mas}}} & 
+\multicolumn{1}{l}{\textbf{\shortstack[l]{ev. vel. \\ km/s}}} \\ 
+\hline
+\endhead     
+2011-02-11 & 4136779291133721856 & 17 28 47.6205987 +/- 0.133 & -15 41 59.088361 +/- 0.182 & 15.6 & 0.038 & 20.3  \\
+2011-05-04 & 4136810730296078208 & 17 28 50.8012677 +/- 0.149 & -15 27 42.725259 +/- 0.191 & 15.6 & 0.019 & -18.3 \\
+2012-02-17 & 4125098801168495104 & 17 34 21.8456254 +/- 0.088 & -15 42 10.493594 +/- 0.110 & 14.8 & 0.039 & 18.5  \\
+2012-10-15 & 4136784376375275264 & 17 28 10.1277047 +/- 0.187 & -15 36 23.267173 +/- 0.261 & 16.9 & 0.008 & 20.0  \\
+2013-07-09 & 4125147729438520576 & 17 34 40.4637157 +/- 0.051 & -15 23 37.568216 +/- 0.062 & 14.4 & 0.025 & -22.5 \\
+2018-07-26 & 4145438426258652032 & 18 00 39.4071069 +/- 0.099 & -15 21 58.417719 +/- 0.112 & 16.0 & 0.023 & -20.0 \\
+2018-09-02 & 4145444851530756224 & 17 59 02.0588533 +/- 1.224 & -15 27 30.206675 +/- 1.228 & 12.7 & 0.122 & -6.3  \\
+2019-03-27 & 4145808549349443456 & 18 12 50.7872483 +/- 0.700 & -15 27 52.149623 +/- 0.629 & 19.0 & 0.020 & 5.5   \\
+2019-04-28 & 4145998451292755840 & 18 12 23.2150735 +/- 0.956 & -15 22 07.193200 +/- 0.957 & 18.7 & 0.010 & -12.3 \\
+2019-05-28 & 4146010893851176704 & 18 10 38.9330116 +/- 0.233 & -15 18 37.726232 +/- 0.296 & 16.8 & 0.023 & -21.9 \\
+2019-06-05 & 4146058516454329344 & 18 10 07.3111037 +/- 0.356 & -15 18 12.353542 +/- 0.438 & 17.4 & 0.035 & -23.2 \\
+2019-06-28 & 4145978492632029696 & 18 08 15.5287147 +/- 0.116 & -15 17 58.148575 +/- 0.135 & 15.7 & 0.106 & -24.6 \\
+2019-08-04 & 4146716230551709696 & 18 05 34.7866006 +/- 0.130 & -15 21 02.046296 +/- 0.143 & 15.8 & 0.026 & -17.8 \\
+2019-09-26 & 4145210002691776000 & 18 04 27.3879636 +/- 0.128 & -15 30 01.808631 +/- 0.152 & 15.5 & 0.010 & 7.3   \\
+2019-10-16 & 4146695060624747264 & 18 05 07.9990422 +/- 0.153 & -15 33 24.821037 +/- 0.177 & 16.2 & 0.010 & 16.1  \\
+2020-06-11 & 4146202445050212352 & 18 15 03.0557899 +/- 0.064 & -15 15 04.946217 +/- 0.064 & 12.7 & 0.034 & -24.0 \\
+2020-06-16 & 4145839022104776192 & 18 14 40.8010099 +/- 0.210 & -15 15 02.309810 +/- 0.276 & 16.1 & 0.011 & -24.4 \\
+2020-07-01 & 4145841908322772736 & 18 13 25.4865633 +/- 0.392 & -15 15 23.885899 +/- 0.474 & 17.4 & 0.010 & -24.5 \\
+2022-06-24 & 4098181274706042624 & 18 25 04.0901845 +/- 0.464 & -15 07 59.491317 +/- 0.539 & 16.9 & 0.020 & -24.7 \\
+2022-08-09 & 4098214367441486592 & 18 21 42.8696462 +/- 0.240 & -15 12 45.963919 +/- 0.219 & 15.3 & 0.094 & -17.6 \\
+2023-05-13 & 4103283867659271424 & 18 33 31.7127652 +/- 0.271 & -15 04 52.193652 +/- 0.261 & 15.2 & 0.012 & -15.8 \\
+2023-05-20 & 4103284421808448768 & 18 33 09.7151861 +/- 0.397 & -15 04 16.183796 +/- 0.435 & 16.5 & 0.022 & -18.1 \\
+2023-05-24 & 4103286105383315840 & 18 32 52.8648095 +/- 0.246 & -15 03 56.396132 +/- 0.317 & 15.3 & 0.036 & -19.4 \\
+2023-05-26 & 4103286891316477056 & 18 32 44.9288941 +/- 0.195 & -15 03 48.978547 +/- 0.199 & 14.8 & 0.038 & -20.0 \\
+2023-07-15 & 4103961617817078400 & 18 28 56.6548653 +/- 0.832 & -15 05 12.815200 +/- 1.063 & 17.8 & 0.010 & -23.7 \\
+2023-08-01 & 4103986872241883008 & 18 27 39.0746912 +/- 1.737 & -15 07 33.231370 +/- 1.599 & 18.7 & 0.010 & -20.2 \\
+2023-08-24 & 4103983505031369088 & 18 26 27.7596490 +/- 1.123 & -15 11 20.147339 +/- 0.354 & 16.9 & 0.014 & -12.9 \\
+2024-04-10 & 4103400420265295488 & 18 39 51.9082536 +/- 0.142 & -15 04 33.742587 +/- 0.179 & 13.8 & 0.026 & -4.1  \\
+2024-05-29 & 4103441029097671680 & 18 37 58.1148584 +/- 2.364 & -14 58 37.782025 +/- 1.577 & 18.5 & 0.010 & -20.6 \\
+2024-07-04 & 4103264802318239360 & 18 35 10.7002403 +/- 0.694 & -14 59 34.936931 +/- 0.726 & 17.2 & 0.008 & -24.6 \\
+2024-08-28 & 4103291293710742656 & 18 31 41.2280262 +/- 1.171 & -15 07 52.300912 +/- 1.222 & 18.0 & 0.010 & -11.8 \\
+2025-06-12 & 4103487277307240704 & 18 42 29.3682255 +/- 0.407 & -14 53 02.547910 +/- 0.561 & 16.1 & 0.033 & -23.1 \\
+2025-06-20 & 4103489407614726016 & 18 41 49.2834017 +/- 1.502 & -14 53 18.937250 +/- 1.322 & 18.2 & 0.011 & -24.2 \\
+2025-07-04 & 4103410659417963520 & 18 40 41.6345537 +/- 0.745 & -14 54 18.517783 +/- 0.832 & 13.3 & 0.492 & -24.7 \\
+2025-08-28 & 4103437150790068352 & 18 37 10.4131641 +/- 0.998 & -15 02 54.481853 +/- 1.293 & 16.3 & 0.010 & -12.2 \\
+2025-08-31 & 4103436390532307456 & 18 37 03.1467727 +/- 0.703 & -15 03 35.634275 +/- 0.738 & 17.1 & 0.008 & -10.9 \\
+\hline
+\end{longtable*}
+
+\section{\textbf{Light curves}}\label{sec:Light curves}
+
+This appendix presents the set of positive light curves obtained from all stellar occultation events utilized in this work. Light curves that have been previously published are not included in this work. Figures \ref{fig:2018,1019,2020,2022}, \ref{fig:2023}, and \ref{fig:2024,2025} display the normalized flux as a function of time, ordered chronologically. Each light curve includes the normalized flux ratio (black points), the background flux from the star-free region (blue points), the theoretical geometric light curve (solid yellow line), and the final fitted model (solid red line).
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics{page1.pdf}
+    \caption{Light curves of Quaoar's occultations that occurred between 2011 and 2020. Black line points represent the normalized target/calibrator flux ratio, while blue line points represent the flux from a star-free region of the sky near the target (ghost). The solid yellow line is the geometric light curve, and the solid red line is the light curve model.}
+    \label{fig:2018,1019,2020,2022}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=0cm 0.5cm 0cm 0cm,clip]{page2.pdf}
+    \caption{Light curves of Quaoar's occultations that occurred between 2022 and 2023. Black line points represent the normalized target/calibrator flux ratio, while blue line points represent the flux from a star-free region of the sky near the target (ghost). The solid yellow line is the geometric light curve, and the solid red line is the light curve model.}
+    \label{fig:2023}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=0cm 1.75cm 0cm 0cm,clip]{page3.pdf}
+    \caption{Light curves of Quaoar's occultations that occurred between 2024 and 2025. Black line points represent the normalized target/calibrator flux ratio, while blue line points represent the flux from a star-free region of the sky near the target (ghost). The solid yellow line is the geometric light curve, and the solid red line is the light curve model.}
+    \label{fig:2024,2025}
+\end{figure}
+
+
+\clearpage
+
+
+\section{\textbf{New astrometric position}}\label{sec:New astrometric position}
+
+\st{This appendix presents the determined astrometric positions of Quaoar on all stellar occultation dates. Table 4 lists the coordinates at the time of closest approach for each occultation event. These positions were derived from the ellipsoid center  and star position and corrected for gravitational deflection effects caused by the Sun, Jupiter, and Saturn.}
+
+{\color{red}This appendix presents the astrometric positions of Quaoar derived from the stellar occultations analysed in this work. For each event, the fitted center of the ellipsoidal model provides the offset of Quaoar relative to its ephemeris position (NIMAv19) on the corresponding tangent plane. The occultation geometry was constructed using the Gaia DR3 astrometric position of the occulted star.
+
+The fitted offsets were corrected for gravitational light deflection due to the Sun, Jupiter, and Saturn using the post-Newtonian formulation of \citet{Klioner_2003}. For each deflecting body, we computed the differential deflection between the stellar ray and the finite-distance direction associated with the ephemeris position of Quaoar. The individual contributions were combined vectorially and applied as a rigid translation of the fitted occultation geometry on the tangent plane, following the occultation-specific formulation of \citet{Poiani_2026}.
+
+The corrected offsets were then applied to the ephemeris position of Quaoar to obtain the final astrometric coordinates at the time of closest approach for each occultation event. These positions are listed in Table \ref{tab:astrometric position}.}
+
+\begin{longtable}{ccccccc}
+\caption{This table contains Quaoar's astrometric positions at the time of closest approach for each stellar occultation. These positions have been corrected for the gravitational deflection caused by the Sun, Jupiter and Saturn.\label{tab:astrometric position}} \\
+\hline
+\multicolumn{1}{l}{\textbf{Event}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{{\color{red}f }\\ {\color{red}(km)}}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{{\color{red}g }\\ {\color{red}(km)}}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{{\color{red}df} \\{\color{red} (km)}}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{{\color{red}dg} \\{\color{red} (km)}}}}&
+\multicolumn{1}{l}{\textbf{\shortstack[l]{R.A. \\ h m s $\pm$ mas}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{Decl. \\ d m s $\pm$ mas}}} \\
+\hline
+\endfirsthead
+\multicolumn{3}{c}{\tablename\ \thetable{} -- Continuation} \\
+\hline
+\multicolumn{1}{l}{\textbf{Event}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{{\color{red}f }\\ {\color{red}(km)}}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{{\color{red}g }\\ {\color{red}(km)}}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{{\color{red}df} \\{\color{red} (km)}}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{{\color{red}dg} \\{\color{red} (km)}}}}&
+\multicolumn{1}{l}{\textbf{\shortstack[l]{R.A. \\ h m s $\pm$ mas}}} &
+\multicolumn{1}{l}{\textbf{\shortstack[l]{Decl. \\ d m s $\pm$ mas}}} \\
+\hline
+\endhead
+2011-02-11 10:05:49.940 & {\color{red}-10.2 $\pm$ 68.8  }  & {\color{red}-18.0 $\pm$ 82.0 }   & {\color{red}-5.0 }& {\color{red} 0.7} & 17 28 47.6192086 $\pm$ 3.164 & -15 41 58.929638 $\pm$ 3.025 \\
+2011-05-04 02:38:30.680 & {\color{red}-4.3 $\pm$ 10.4   }  & {\color{red}22.0 $\pm$ 24.7  }   & {\color{red}-1.0 }& {\color{red}-0.1} & 17 28 50.7999863 $\pm$ 0.369 & -15 27 42.812496 $\pm$ 0.827 \\
+2012-02-17 04:30:44.960 & {\color{red}37.4 $\pm$ 62.6   }  & {\color{red}11.7 $\pm$ 88.3  }   & {\color{red}-4.6 }& {\color{red} 0.5} & 17 34 21.8438798 $\pm$ 1.985 & -15 42 10.328825 $\pm$ 2.798 \\
+2012-10-15 00:41:18.820 & {\color{red}0.0 $\pm$ 100.0   }  & {\color{red}0.0 $\pm$ 100.0  }   & {\color{red} 5.0 }& {\color{red} 0.1} & 17 28 10.1273220 $\pm$ 3.171 & -15 36 23.292881 $\pm$ 3.176 \\
+2013-07-09 02:40:03.760 & {\color{red}0.0 $\pm$ 100.0   }  & {\color{red}0.0 $\pm$ 100.0  }   & {\color{red} 0.6 }& {\color{red}-0.2} & 17 34 40.4636051 $\pm$ 3.274 & -15 23 37.482333 $\pm$ 3.274 \\
+2018-07-26 15:08:21.300 & {\color{red}25.0 $\pm$ 15.7   }  & {\color{red}-3.6 $\pm$ 90.2  }   & {\color{red} 0.9 }& {\color{red}-0.2} & 18 00 39.4079045 $\pm$ 0.524 & -15 21 58.514347 $\pm$ 2.959 \\
+2018-09-02 18:16:51.600 & {\color{red}-478.2 $\pm$ 33.2 }  & {\color{red}-508.4 $\pm$ 44.0}   & {\color{red} 2.1 }& {\color{red}-0.1} & 17 59 02.0596130 $\pm$ 1.630 & -15 27 30.258388 $\pm$ 1.881 \\
+2019-03-27 06:56:33.480 & {\color{red}-6.3 $\pm$ 24.2   }  & {\color{red}58.8 $\pm$ 22.9  }   & {\color{red}-2.8 }& {\color{red}-0.1} & 18 12 50.7835708 $\pm$ 1.049 & -15 27 52.104642 $\pm$ 0.969 \\
+2019-04-28 06:47:02.040 & {\color{red}44.9 $\pm$ 55.1   }  & {\color{red}0.0 $\pm$ 100.0  }   & {\color{red}-1.5 }& {\color{red}-0.2} & 18 12 23.2137245 $\pm$ 2.034 & -15 22 07.269225 $\pm$ 3.398 \\
+2019-05-28 23:40:49.480 & {\color{red}-40.7 $\pm$ 40.0  }  & {\color{red}-5.0 $\pm$ 32.2  }   & {\color{red}-0.6 }& {\color{red}-0.2} & 18 10 38.9338179 $\pm$ 1.335 & -15 18 37.534872 $\pm$ 1.099 \\
+2019-06-05 03:00:57.040 & {\color{red}-21.6 $\pm$ 4.6   }  & {\color{red}59.9 $\pm$ 25.8  }   & {\color{red}-0.5 }& {\color{red}-0.2} & 18 10 07.3114764 $\pm$ 0.386 & -15 18 12.210859 $\pm$ 0.954 \\
+2019-06-28 12:35:40.720 & {\color{red}-3.0 $\pm$ 4.4    }  & {\color{red}-8.9 $\pm$ 62.1  }   & {\color{red} 0.1 }& {\color{red}-0.2} & 18 08 15.5284488 $\pm$ 0.186 & -15 17 57.989302 $\pm$ 2.052 \\
+2019-08-04 17:24:51.320 & {\color{red}5.7 $\pm$ 32.1    }  & {\color{red}0.0 $\pm$ 100.0  }   & {\color{red} 1.1 }& {\color{red}-0.2} & 18 05 34.7868586 $\pm$ 1.061 & -15 21 02.068371 $\pm$ 3.280 \\
+2019-09-26 18:55:33.920 & {\color{red}-6.3 $\pm$ 4.0    }  & {\color{red}32.1 $\pm$ 4.7   }   & {\color{red} 3.0 }& {\color{red} 0.1} & 18 04 27.3892080 $\pm$ 0.181 & -15 30 01.779453 $\pm$ 0.214 \\
+2019-10-16 01:39:00.780 & {\color{red}15.9 $\pm$ 37.5   }  & {\color{red}25.8 $\pm$ 13.9  }   & {\color{red} 4.2 }& {\color{red} 0.2} & 18 05 07.9984539 $\pm$ 1.206 & -15 33 24.860443 $\pm$ 0.478 \\
+2020-06-11 16:32:13.560 & {\color{red}13.4 $\pm$ 6.2    }  & {\color{red}14.5 $\pm$ 9.1   }   & {\color{red}-0.3 }& {\color{red}-0.2} & 18 15 03.0558375 $\pm$ 0.215 & -15 15 04.934584 $\pm$ 0.306 \\
+2020-06-16 08:38:20.160 & {\color{red}-33.2 $\pm$ 22.4  }  & {\color{red}9.0 $\pm$ 30.5   }   & {\color{red}-0.2 }& {\color{red}-0.2} & 18 14 40.8009527 $\pm$ 0.766 & -15 15 02.166913 $\pm$ 1.042 \\
+2020-07-01 21:38:55.520 & {\color{red}0.0 $\pm$ 100.0   }  & {\color{red}0.0 $\pm$ 100.0  }   & {\color{red} 0.2 }& {\color{red}-0.2} & 18 13 25.4861259 $\pm$ 3.320 & -15 15 23.732643 $\pm$ 3.331 \\
+2022-06-24 12:09:29.520 & {\color{red}24.8 $\pm$ 55.6   }  & {\color{red}0.0 $\pm$ 100.0  }   & {\color{red}-0.1 }& {\color{red}-0.2} & 18 25 04.0903196 $\pm$ 1.894 & -15 07 59.527209 $\pm$ 3.347 \\
+2022-08-09 06:34:02.600 & {\color{red}-21.0 $\pm$ 2.6   }  & {\color{red}-5.1 $\pm$ 4.4   }   & {\color{red} 1.1 }& {\color{red}-0.1} & 18 21 42.8677879 $\pm$ 0.255 & -15 12 45.829889 $\pm$ 0.263 \\
+2023-05-13 08:40:33.160 & {\color{red}39.7 $\pm$ 8.3    }  & {\color{red}37.3 $\pm$ 28.7  }   & {\color{red}-1.2 }& {\color{red}-0.2} & 18 33 31.7144466 $\pm$ 0.385 & -15 04 52.022706 $\pm$ 0.979 \\
+2023-05-20 00:24:21.460 & {\color{red}0.0 $\pm$ 100.0   }  & {\color{red}-3.6 $\pm$ 63.7  }   & {\color{red}-1.0 }& {\color{red}-0.2} & 18 33 09.7160077 $\pm$ 3.311 & -15 04 16.055219 $\pm$ 2.139 \\
+2023-05-24 14:36:05.100 & {\color{red}17.1 $\pm$ 10.2   }  & {\color{red}18.3 $\pm$ 20.5  }   & {\color{red}-0.9 }& {\color{red}-0.2} & 18 32 52.8646139 $\pm$ 0.417 & -15 03 56.444422 $\pm$ 0.746 \\
+2023-05-26 15:53:07.440 & {\color{red}34.4 $\pm$ 6.0    }  & {\color{red}3.1 $\pm$ 35.2   }   & {\color{red}-0.9 }& {\color{red}-0.2} & 18 32 44.9285463 $\pm$ 0.277 & -15 03 49.081984 $\pm$ 1.176 \\
+2023-07-15 00:16:17.840 & {\color{red}81.7 $\pm$ 18.3   }  & {\color{red}-31.2 $\pm$ 35.9 }   & {\color{red} 0.4 }& {\color{red}-0.2} & 18 28 56.6541066 $\pm$ 1.029 & -15 05 12.672837 $\pm$ 1.592 \\
+2023-08-01 22:18:44.900 & {\color{red}0.0 $\pm$ 100.0   }  & {\color{red}0.0 $\pm$ 100.0  }   & {\color{red} 0.8 }& {\color{red}-0.1} & 18 27 39.0728406 $\pm$ 3.724 & -15 07 33.063778 $\pm$ 3.662 \\
+2023-08-24 03:22:10.460 & {\color{red}12.0 $\pm$ 4.6    }  & {\color{red}-12.8 $\pm$ 6.0  }   & {\color{red} 1.5 }& {\color{red}-0.1} & 18 26 27.7618401 $\pm$ 1.134 & -15 11 20.245411 $\pm$ 0.405 \\
+2024-04-10 03:58:50.740 & {\color{red}-52.2 $\pm$ 5.0   }  & {\color{red}58.4 $\pm$ 3.2   }   & {\color{red}-2.4 }& {\color{red}-0.2} & 18 39 51.8964551 $\pm$ 0.215 & -15 04 33.772079 $\pm$ 0.206 \\
+2024-05-29 19:15:55.320 & {\color{red}0.0 $\pm$ 100.0   }  & {\color{red}0.0 $\pm$ 100.0  }   & {\color{red}-0.8 }& {\color{red}-0.2} & 18 37 58.1146688 $\pm$ 4.057 & -14 58 37.852399 $\pm$ 3.655 \\
+2024-07-04 22:57:30.880 & {\color{red}1.5 $\pm$ 14.3    }  & {\color{red}-8.9 $\pm$ 69.8  }   & {\color{red} 0.1 }& {\color{red}-0.2} & 18 35 10.6992779 $\pm$ 0.839 & -14 59 34.749734 $\pm$ 2.420 \\
+2024-08-28 10:38:30.040 & {\color{red}62.4 $\pm$ 32.5   }  & {\color{red}-29.9 $\pm$ 70.1 }   & {\color{red} 1.6 }& {\color{red}-0.1} & 18 31 41.2281212 $\pm$ 1.582 & -15 07 52.300062 $\pm$ 2.600 \\
+2025-06-12 09:53:32.740 & {\color{red}-6.3 $\pm$ 13.4   }  & {\color{red}-12.0 $\pm$ 41.8 }   & {\color{red}-0.5 }& {\color{red}-0.2} & 18 42 29.3680578 $\pm$ 0.601 & -14 53 02.399948 $\pm$ 1.491 \\
+2025-06-20 23:46:41.500 & {\color{red}85.7 $\pm$ 14.3   }  & {\color{red}52.5 $\pm$ 47.5  }   & {\color{red}-0.3 }& {\color{red}-0.2} & 18 41 49.2831008 $\pm$ 1.575 & -14 53 18.759540 $\pm$ 2.054 \\
+2025-07-04 23:06:15.360 & {\color{red}-63.4 $\pm$ 36.6  }  & {\color{red}0.0 $\pm$ 100.0  }   & {\color{red} 0.1 }& {\color{red}-0.2} & 18 40 41.6337573 $\pm$ 1.423 & -14 54 18.400168 $\pm$ 3.414 \\
+2025-08-28 02:44:10.100 & {\color{red}-55.9 $\pm$ 38.9  }  & {\color{red}-35.3 $\pm$ 30.2 }   & {\color{red} 1.5 }& {\color{red}-0.05} & 18 37 10.4092945 $\pm$ 1.618 & -15 02 54.335238 $\pm$ 1.629 \\
+2025-08-31 13:46:22.600 & {\color{red}75.2 $\pm$ 24.8   }  & {\color{red}40.9 $\pm$ 59.1  }   & {\color{red} 1.7 }& {\color{red}-0.03} & 18 37 03.1506750 $\pm$ 1.074 & -15 03 35.760080 $\pm$ 2.070 \\
+\hline
+\end{longtable}
+
+
+\clearpage
+
+
+\section{\textbf{Observational information}}\label{sec:Observers informations}
+
+
+
+This appendix provides a summary of the observational campaigns, including successful occultation detections, as well as negative and unsuccessful observations. Due to the multi-site nature of this work, \st{these tables} {\color{red}the following tables} serve to document the instrumentation and the geographical location of each observer. \st{Table 5 lists the positive occultation observations, presenting the ingress and egress times, and the resulting chord length. We note that previously published positive events are not included here unless new timing information was derived. Table 6 summarizes the negative and unsuccessful campaigns, detailing the observation status (e.g., 'Overcast', 'Subsampled Star', or 'Technical failure') for the non-detection events. It should also be noted that observation campaigns consisting exclusively of non-detection chords are not presented in this work. Both tables provide the telescope aperture, camera model, exposure/cycle time, and the geographic coordinates for each observing site.} {\color{red}To accommodate the extensive dataset, the observation logs have been combined and divided into two continuous tables linked by a unique observation ID. Table \ref{tab:obs_data_pt1} details the setup and status of each event (e.g., Positive, Negative, 'Overcast', or 'Technical failure'), along with the observing site, telescope aperture, and camera model. Table \ref{tab:obs_data_pt2} provides the corresponding timing and coordinate parameters, including exposure and cycle times, ingress and egress times, and the resulting chord lengths. We note that previously published positive events are not included here unless new timing information was derived, and observation campaigns consisting exclusively of non-detection chords are not presented in this work.}
+
+\input{tabela_observacoes_pt1_rotacionada}
+
+\input{tabela_observacoes_pt2_rotacionada}
+
+\clearpage
+
+
+
+\bibliography{sample631}{}
+\bibliographystyle{aasjournal}
+
+%% This command is needed to show the entire author+affiliation list when
+%% the collaboration and author truncation commands are used.  It has to
+%% go at the end of the manuscript.
+%\allauthors
+
+%% Include this line if you are using the \added, \replaced, \deleted
+%% commands to see a summary list of all changes at the end of the article.
+%\listofchanges
+\end{document}
+
+% End of file `sample631.tex'.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
